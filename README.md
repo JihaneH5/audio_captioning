@@ -29,38 +29,7 @@ The main objectives are:
 
 The proposed system follows a modular architecture:
 
-```text
-                     INPUT AUDIO
-                          |
-                    Audio Processing
-                          |
-                      Silero VAD
-                          |
-             +------------+------------+
-             |                         |
-       SPEECH ANALYSIS          SOUND ANALYSIS
-             |                         |
-         Whisper                  PANNs / YAMNet
-       Transcription              Sound Detection
-             |
-         emotion2vec
-      Emotion Recognition
-             |
-          Wav2Vec2
-     Age / Gender Estimation
-             |                         |
-             +------------+------------+
-                          |
-                   Feature Fusion
-                          |
-                  Audio Captioning
-            CLAPCap / Qwen2-Audio /
-                 Audio Flamingo 3
-                          |
-                  ENRICHED CAPTION
-                          |
-                   Gradio Interface
-```
+![Audio Captioning AI system architecture](docs/architecture.png)
 
 The captioning model processes the original audio, while the specialized models provide additional information for the final description.
 
