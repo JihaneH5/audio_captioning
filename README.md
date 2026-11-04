@@ -2,7 +2,7 @@
 
 ### Intelligent Audio Understanding and Caption Generation Using Generative AI
 
-**Academic Project — Generative Artificial Intelligence**
+**Project — Generative Artificial Intelligence**
 
 ## 1. Project Overview
 
@@ -107,5 +107,3 @@ The project follows a common experimental methodology:
 ---
 
 **Audio Captioning AI — Generative AI Academic Project**
-
-*Developed collaboratively for educational and research purposes.*
