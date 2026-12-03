@@ -1,4 +1,5 @@
 .env.example
+.gitattributes
 .gitignore
 README.md
 api/__init__.py
@@ -10,6 +11,7 @@ checkpoints/README.md
 config.py
 configs/README.md
 configs/inference.example.json
+configs/models.lock.json
 docs/architecture/.gitkeep
 docs/architecture/current.md
 docs/architecture/previous_README.md
@@ -18,12 +20,20 @@ docs/benchmarking.md
 docs/changed_files.txt
 docs/integration_guide.md
 docs/model_contracts.md
+docs/notebook_provenance.json
 docs/screenshots/.gitkeep
 docs/verification.md
 legacy/README.md
+legacy/audio_captioning_final.py
+legacy/config_english.json
+legacy/config_french.json
+legacy/requirements.txt
 notebooks/evaluation/.gitkeep
 notebooks/experiments/.gitkeep
 notebooks/training/.gitkeep
+notebooks/training/Emotion-pretraitement.ipynb
+notebooks/training/age-et-genre-pretraitement.ipynb
+notebooks/training/background-pretraitement.ipynb
 requirements-dev.txt
 requirements-lock-windows-py311.txt
 requirements-models.txt
@@ -37,6 +47,7 @@ samples/README.md
 scripts/benchmark.py
 scripts/check_environment.py
 scripts/download_models.py
+scripts/verify_models.py
 src/__init__.py
 src/engine.py
 src/fusion/__init__.py
@@ -48,10 +59,14 @@ src/model_registry.py
 src/models/__init__.py
 src/models/base.py
 src/models/beats.py
+src/models/beats_architecture.py
 src/models/qwen.py
 src/models/silero_vad.py
+src/models/speech_preprocessing.py
+src/models/torch_adapter.py
 src/models/wav2vec2.py
 src/models/wavlm.py
+src/models/wavlm_architecture.py
 src/models/whisper.py
 src/pipeline.py
 src/preprocessing.py
@@ -73,3 +88,5 @@ tests/test_jobs.py
 tests/test_models.py
 tests/test_pipeline.py
 tests/test_preprocessing.py
+tests/test_trained_adapters.py
+docs/verification_initial_scaffold.md

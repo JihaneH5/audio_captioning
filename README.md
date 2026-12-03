@@ -10,7 +10,9 @@ Master in Artificial Intelligence — Faculty of Sciences Semlalia, Cadi Ayyad U
 A general caption can omit speech content, vocal expression or background sounds. This project investigates whether complementary specialized detectors, confidence filtering and explicit late fusion produce richer descriptions without unsupported claims. Objectives include reproducible preprocessing, inspectable evidence, bilingual output, measured latency and controlled future caption-quality evaluation.
 
 ## Current implementation status
-The Flask application, isolated inference worker, queue, adapter contracts, evidence processing, local Qwen backends, dashboard and software tests are implemented. **Acoustic model adapters and trained artifacts must be supplied by the model contributor.** They currently report unavailable and never emit fake predictions. The original repository's Python files were empty scaffolds; no training notebooks or checkpoints were present. The supplied standalone integration script is preserved locally, excluded from this branch because it contains individual model architectures.
+The Flask application, isolated inference worker, queue, evidence processing, Qwen backends, dashboard and software tests are implemented. Jihane's three training notebooks are now included under `notebooks/training/`, with provenance hashes in `docs/notebook_provenance.json`. Production adapters load her published BEATs, WavLM and Wav2Vec2 checkpoints using strict state-dict matching. Silero and Whisper adapters are also provided. Weights remain on Hugging Face and are downloaded explicitly, never committed to Git.
+
+The optimized BEATs per-class thresholds and newer evaluation manifest are still missing. The configured global threshold is clearly identified as unvalidated. Checkpoint loading and software verification do not constitute a full caption-quality evaluation. See [current verification](docs/verification.md).
 
 ## Updated architecture
 Audio → mono 16 kHz → Silero VAD → complementary environmental and speech evidence → confidence-filtered late fusion → Qwen2.5 → caption + structured JSON.
@@ -35,7 +37,7 @@ Voice attributes and emotion are uncertain estimates, not verified personal attr
 FSD50K supports environmental sound recognition; Common Voice supports age-group/gender-label experiments; CREMA-D supports acted vocal-emotion recognition. Prior documentation discusses AVA-Speech, Clotho and speech-in-scene evaluation plans. Dataset versions, splits and exact evaluation manifests must accompany model contributions. Datasets are not bundled.
 
 ## Reported experimental results
-The following are **user-reported component evaluations**, not independently reproduced or verified in this checkout. Supporting notebooks/checkpoint hashes are pending. No complete-captioning-system quantitative result is claimed.
+The following are **user-reported component evaluations**, not independently reproduced or verified in this checkout. The supplied notebooks and pinned checkpoint repository revisions are included; correspondence between the newer BEATs evaluation and published checkpoint still needs its evaluation manifest. No complete-captioning-system quantitative result is claimed.
 
 | Model | Evaluation/task | Metric | Reported score |
 |---|---|---|---|
@@ -53,7 +55,7 @@ The **earlier BEATs notebook** separately reported **67.60% evaluation mAP**. Do
 ```text
 app.py / config.py        Flask factory and deployment configuration
 src/                      preprocessing, pipeline, registry, profiler, engine
-  models/                 adapter interfaces and Qwen backend
+  models/                 trained-model adapters and Qwen backend
   fusion/                 evidence, prompts, schema validation, caption generation
 api/                      routes, bounded jobs, upload validation
 static/ / templates/      responsive scientific dashboard
@@ -65,7 +67,7 @@ scripts/                  environment verification and real benchmarking
 samples/                  local evaluation-recording instructions
 tests/                    software tests, including real worker lifecycle
 docs/                     architecture, integration contracts, verification
-legacy/                   local unchanged baseline; provenance documentation
+legacy/                   preserved standalone baseline; provenance documentation
 runtime/                  ignored uploads; outputs/cache directories
 models/ / pipeline/ / app/ preserved original contributor scaffolds
 ```
@@ -85,6 +87,20 @@ python -m pytest -q
 Linux/macOS activation: `source .venv/bin/activate`. For application-only deployment use `requirements.txt`. Optional `requirements-models.txt` provides a starting inference environment for the baseline's PyTorch/Transformers APIs; exact model compatibility and CUDA wheels must be verified against the contributor's exports. It is not a validated model environment until parity tests pass. Direct application pins are explicit. `requirements-lock-windows-py311.txt` records the tested Windows/Python 3.11 application and development environment, including transitive dependencies; install it with `python -m pip install -r requirements-lock-windows-py311.txt`. It excludes optional model frameworks.
 
 ## Checkpoint integration
+Published trained models:
+- [BEATs / FSD50K](https://huggingface.co/Jihanechi/beats-fsd50k-run)
+- [WavLM / Common Voice](https://huggingface.co/Jihanechi/agegender-wavlm-commonvoice)
+- [Wav2Vec2 / CREMA-D](https://huggingface.co/Jihanechi/emotion-wav2vec2-cremad)
+
+```text
+python -m pip install -r requirements-models.txt
+python scripts/download_models.py --models beats wavlm wav2vec2 --beats-source
+python scripts/download_models.py --models whisper
+python scripts/verify_models.py
+```
+
+The script pins all Hub revisions in `configs/models.lock.json`, downloads only the selected inference checkpoints, and writes local SHA-256 manifests. BEATs source is checked out at the exact commit used in the notebook. Silero weights ship with its installed package. No downloads happen during an audio request.
+
 Follow [integration_guide.md](docs/integration_guide.md) and [model_contracts.md](docs/model_contracts.md). Place local artifacts under `checkpoints/<model>/`, configure trusted adapter factories and checkpoint/source version hashes, and supply validated thresholds. No arbitrary model upload or Python execution endpoint exists. Missing artifacts are shown in the UI and `/api/models`.
 
 ## Ollama setup
@@ -131,7 +147,7 @@ Tests use explicitly identified software fixtures only. Benchmarks refuse missin
 `docs/screenshots/` is reserved for actual verified application screenshots. No synthetic results or invented model predictions are used for screenshots.
 
 ## Limitations and future work
-Pending: contributor adapters/checkpoints, exact environment parity, real model tests, Whisper batching equivalence, hardware memory tuning, controlled end-to-end caption evaluation and model-specific semantic faithfulness checks. CREMA-D performance is not proof of French-domain accuracy. VAD does not separate overlapping sources. Confidence scores are not calibrated probabilities. Prompts reduce instruction-following risk but cannot prove faithfulness. CDN assets should be vendored for a fully offline defense. Shared deployment needs authentication and an external queue/scheduler.
+Pending: optimized BEATs thresholds and evaluation manifest, exact environment parity, consented real-audio parity tests, Whisper batching equivalence, hardware memory tuning, controlled end-to-end caption evaluation and model-specific semantic faithfulness checks. CREMA-D performance is not proof of French-domain accuracy. VAD does not separate overlapping sources. Confidence scores are not calibrated probabilities. Prompts reduce instruction-following risk but cannot prove faithfulness. CDN assets should be vendored for a fully offline defense. Shared deployment needs authentication and an external queue/scheduler.
 
 ## Scientific references
 - [BEATs paper](https://arxiv.org/abs/2212.09058) and [Microsoft implementation](https://github.com/microsoft/unilm/tree/master/beats)
