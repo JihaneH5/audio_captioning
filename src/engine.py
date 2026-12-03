@@ -8,6 +8,8 @@ def worker(config, incoming, outgoing):
     for name in config.get('warmup',[]):
         try: pipeline.registry.get(name)
         except Exception: pass
+        finally:
+            if config['low_memory']: pipeline.registry.unload(name)
     outgoing.put({'event':'models','models':{**pipeline.registry.status(),'qwen':pipeline.qwen.health_check()}})
     while True:
         try: command = incoming.get(timeout=1)
