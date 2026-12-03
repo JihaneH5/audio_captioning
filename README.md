@@ -15,6 +15,9 @@ The Flask application, isolated inference worker, queue, evidence processing, Qw
 The optimized BEATs per-class thresholds and newer evaluation manifest are still missing. The configured global threshold is clearly identified as unvalidated. Checkpoint loading and software verification do not constitute a full caption-quality evaluation. See [current verification](docs/verification.md).
 
 ## Updated architecture
+
+![Enriched audio captioning architecture: Silero VAD, BEATs, WavLM, Wav2Vec2, Whisper, Qwen2.5 and multimodal fusion](docs/architecture/enriched-audio-captioning.png)
+
 Audio → mono 16 kHz → Silero VAD → complementary environmental and speech evidence → confidence-filtered late fusion → Qwen2.5 → caption + structured JSON.
 
 | Model | Role | Integration requirement |
