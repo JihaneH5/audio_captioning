@@ -37,7 +37,6 @@ temp/
 Thumbs.db
 
 # Application runtime and private baseline
-legacy/audio_captioning_final.py
 runtime/
 .env.*
 !.env.example
@@ -59,3 +58,5 @@ checkpoints/*/
 
 .test-deps/
 .build_*.py
+
+third_party/

@@ -1,0 +1,16 @@
+{
+  "audio_path": "audios/test_french.wav",
+  "panns_export": "models/panns_finetuned",
+  "yamnet_export": "models/yamnet_finetuned",
+  "wavlm_checkpoint": "models/wavlm_run1_best_model.pt",
+  "emotion_checkpoint": "models/wav2vec2_crema_spk_best.pth",
+  "input_language": "fr",
+  "output_language": "fr",
+  "output_dir": "results/french_01",
+  "sound_scope": "all",
+  "sound_device": "cpu",
+  "allow_smoke": true,
+  "offline": false,
+  "whisper_model": "openai/whisper-small",
+  "llm_model": "Qwen/Qwen2.5-1.5B-Instruct"
+}

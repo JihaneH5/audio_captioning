@@ -1,0 +1,23 @@
+[
+  {
+    "file": "age-et-genre-pretraitement.ipynb",
+    "source_sha256": "0ee4e7634f36abeb5404d140db702fb0cfa59c3a69678528fa58e05030859324",
+    "published_sha256": "0ee4e7634f36abeb5404d140db702fb0cfa59c3a69678528fa58e05030859324",
+    "audio_outputs_removed": 0,
+    "author": "Jihane HAMOUCHI"
+  },
+  {
+    "file": "background-pretraitement.ipynb",
+    "source_sha256": "8072fcd7b48cf5ccf5b0a75ee93a1d9feb14e6ffc4cecf3ec4a7caf4e39d0f95",
+    "published_sha256": "329c6d450e3ed80e4823650c8994afce8c4889808f70df1dad8ec35c424867a4",
+    "audio_outputs_removed": 1,
+    "author": "Jihane HAMOUCHI"
+  },
+  {
+    "file": "Emotion-pretraitement.ipynb",
+    "source_sha256": "683957aa43ffea359a1ae2a1e7aaeef927b5fcf62f698c8a14a0bda4ffce73ae",
+    "published_sha256": "683957aa43ffea359a1ae2a1e7aaeef927b5fcf62f698c8a14a0bda4ffce73ae",
+    "audio_outputs_removed": 0,
+    "author": "Jihane HAMOUCHI"
+  }
+]

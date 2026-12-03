@@ -1,0 +1,5 @@
+# Preserve notebook/baseline provenance bytes across operating systems.
+notebooks/training/*.ipynb -text
+legacy/audio_captioning_final.py -text
+legacy/*.json -text
+legacy/requirements.txt -text

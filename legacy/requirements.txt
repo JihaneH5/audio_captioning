@@ -1,0 +1,17 @@
+# Environnement local séparé Python 3.11. Sur Kaggle, utiliser la cellule du notebook.
+torch>=2.6,<3
+torchaudio>=2.6,<3
+transformers==4.57.1
+silero-vad>=6.2.3,<7
+tensorflow==2.18.0
+tf-keras==2.18.0
+numpy>=1.26,<2.1
+soundfile>=0.12
+scipy
+librosa>=0.10.2,<0.12
+torchlibrosa==0.1.0
+pandas
+scikit-learn
+matplotlib
+sentencepiece
+accelerate

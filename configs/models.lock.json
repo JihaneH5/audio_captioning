@@ -1,0 +1,33 @@
+{
+  "beats": {
+    "repo_id": "Jihanechi/beats-fsd50k-run",
+    "revision": "7ba4111280d38fa6ec98c94b32c72ef8de8a02e4",
+    "filename": "best.pt",
+    "source_revision": "31c5b904ca1bf2afb4c234a6675c683a4e5fc7cd",
+    "sha256": "29462ade61597dadbe60a195c01d124394a60a3b7a2e9b530f789772dbeb1534"
+  },
+  "wavlm": {
+    "repo_id": "Jihanechi/agegender-wavlm-commonvoice",
+    "revision": "714d59592b49d11619cfa4f797f9f92dcee28e2b",
+    "filename": "agegender_wavlm_commonvoice_best.pt",
+    "backbone": {
+      "repo_id": "microsoft/wavlm-base-plus",
+      "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b"
+    },
+    "sha256": "ccaf8c89fc3022a9b4b229238213ca0bc21303fd0e0e6c2d0e3f24e3f8428adb"
+  },
+  "wav2vec2": {
+    "repo_id": "Jihanechi/emotion-wav2vec2-cremad",
+    "revision": "69fa306b7579e4f4e5f556de33c0ca95108da932",
+    "filename": "emotion_wav2vec2_cremad_best.pth",
+    "backbone": {
+      "repo_id": "facebook/wav2vec2-base",
+      "revision": "0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8"
+    },
+    "sha256": "45fbb781119f7578edfb80801252a26d793a0d61484be0e039efb3d0d03bfc04"
+  },
+  "whisper": {
+    "repo_id": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d"
+  }
+}
