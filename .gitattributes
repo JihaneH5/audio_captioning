@@ -1,5 +1,5 @@
 # Preserve notebook/baseline provenance bytes across operating systems.
-notebooks/training/*.ipynb -text
-legacy/audio_captioning_final.py -text
-legacy/*.json -text
-legacy/requirements.txt -text
+notebooks/training/*.ipynb -text whitespace=cr-at-eol
+legacy/audio_captioning_final.py -text whitespace=cr-at-eol
+legacy/*.json -text whitespace=cr-at-eol
+legacy/requirements.txt -text whitespace=cr-at-eol
