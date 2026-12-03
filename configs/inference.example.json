@@ -1,0 +1,66 @@
+{
+  "max_duration": 120,
+  "max_upload_mb": 30,
+  "queue_capacity": 4,
+  "job_timeout": 300,
+  "retention_seconds": 3600,
+  "cache_ttl": 900,
+  "low_memory": true,
+  "warmup": [],
+  "sound_scope": "all",
+  "sample_rate": 16000,
+  "beats_window_seconds": 10,
+  "models": {
+    "silero_vad": {
+      "factory": null,
+      "checkpoint": null,
+      "version": "unconfigured",
+      "device": "auto",
+      "batch_size": 4,
+      "threshold": 0.5
+    },
+    "beats": {
+      "factory": null,
+      "checkpoint": null,
+      "version": "unconfigured",
+      "device": "cpu",
+      "batch_size": 4,
+      "threshold": 0.5,
+      "precision": "float32",
+      "thresholds": {}
+    },
+    "wavlm": {
+      "factory": null,
+      "checkpoint": null,
+      "version": "unconfigured",
+      "device": "auto",
+      "batch_size": 4,
+      "threshold": 0.5
+    },
+    "wav2vec2": {
+      "factory": null,
+      "checkpoint": null,
+      "version": "unconfigured",
+      "device": "auto",
+      "batch_size": 4,
+      "threshold": 0.5
+    },
+    "whisper": {
+      "factory": null,
+      "checkpoint": null,
+      "version": "unconfigured",
+      "device": "auto",
+      "batch_size": 4,
+      "threshold": 0.5
+    }
+  },
+  "qwen": {
+    "backend": "ollama",
+    "url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:3b",
+    "keep_alive": "10m",
+    "max_tokens": 384,
+    "timeout": 60,
+    "retries": 1
+  }
+}

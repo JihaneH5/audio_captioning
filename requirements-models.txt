@@ -1,0 +1,6 @@
+# Optional inference dependencies; team exports must be validated against these.
+torch==2.6.0
+torchaudio==2.6.0
+transformers==4.49.0
+silero-vad==5.1.2
+librosa==0.10.2.post1

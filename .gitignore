@@ -35,3 +35,27 @@ temp/
 *.log
 .DS_Store
 Thumbs.db
+
+# Application runtime and private baseline
+legacy/audio_captioning_final.py
+runtime/
+.env.*
+!.env.example
+.pytest_cache/
+.coverage
+htmlcov/
+*.zip
+*.tar
+*.tar.gz
+*.npz
+*.npy
+*.egg-info/
+build/
+dist/
+configs/*.local.json
+checkpoints/*/
+*.7z
+*.rar
+
+.test-deps/
+.build_*.py

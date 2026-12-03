@@ -1,0 +1,3 @@
+# Original integration baseline
+`audio_captioning_final.py` is an unchanged local copy of the supplied script, excluded from commits because it contains individual model architectures owned by the model contributor. Original source: the user-provided Desktop file. Preserve it for matched-hardware comparisons. Never execute it with untrusted checkpoints. Its subprocess fallback remains available locally.
+Previous repository documentation is archived in `docs/architecture/previous_README.md`. Existing `models/`, `pipeline/`, `app/`, and notebook scaffolds remain untouched. PANNs/YAMNet are historical experiments, not production imports.
