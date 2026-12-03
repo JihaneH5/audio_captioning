@@ -1,0 +1,107 @@
+import hashlib, json, time, copy
+from contextlib import nullcontext
+from .model_registry import ModelRegistry
+from .models.base import ModelNotAvailable
+from .models.qwen import Qwen
+from .preprocessing import SR, read_audio, complement, split_intervals, beats_windows, batches
+from .fusion.validation import validate_rows
+from .fusion.evidence import filter_evidence
+from .fusion.caption_generator import generate
+
+STAGES = ['silero_vad','beats','wavlm','wav2vec2','whisper','qwen','fusion']
+
+class Pipeline:
+    def __init__(self, config):
+        self.config, self.registry, self.cache = config, ModelRegistry(config), {}
+        self.qwen = Qwen(config['qwen'])
+    def purge(self, audio_hash=None):
+        now = time.monotonic()
+        for key, value in list(self.cache.items()):
+            if value['expires'] <= now or value['audio_hash'] == audio_hash: del self.cache[key]
+    def key(self, audio_hash, language):
+        settings = {k:v for k,v in self.config.items() if k not in ('qwen','runtime','warmup')}
+        return hashlib.sha256(json.dumps([audio_hash, language, settings],sort_keys=True).encode()).hexdigest()
+    def run(self, path, input_language, output_language, progress, audio_hash):
+        start = time.perf_counter()
+        self.purge()
+        wave = read_audio(path, self.config['max_duration'])
+        duration = len(wave)/SR
+        key = self.key(audio_hash, input_language)
+        times, states, warnings = {}, {}, []
+        def update(name,state):
+            states[name] = state
+            progress(name,state,dict(times),self.registry.status())
+        if key in self.cache:
+            evidence = copy.deepcopy(self.cache[key]['evidence'])
+            for name in STAGES[:5]: update(name,'skipped')
+            hit = True
+        else:
+            hit, raw, speech = False, {}, None
+            for name in STAGES[:5]:
+                if name in ('wavlm','wav2vec2','whisper') and not speech:
+                    update(name,'skipped'); continue
+                if name == 'beats' and self.config['sound_scope'] == 'non_speech' and speech is None:
+                    warnings.append('BEATs non-speech analysis requires available VAD'); update(name,'skipped'); continue
+                update(name,'running')
+                tick = time.perf_counter()
+                try:
+                    adapter = self.registry.get(name)
+                    try:
+                        import torch
+                        context = torch.inference_mode()
+                    except ImportError: context = nullcontext()
+                    if name == 'silero_vad':
+                        with context: rows = adapter.predict([{'samples':wave,'start':0.0,'end':duration}],input_language)
+                        previous = 0
+                        for row in rows:
+                            if not (previous <= row['start'] < row['end'] <= duration): raise ValueError('Invalid VAD intervals')
+                            previous = row['end']
+                        speech = [(round(r['start']*SR),round(r['end']*SR)) for r in rows]
+                        raw[name] = rows
+                    else:
+                        regions = ([(0,len(wave))] if self.config['sound_scope']=='all' else complement(speech,len(wave))) if name=='beats' else speech
+                        size = SR * {'beats':10,'wavlm':5,'wav2vec2':3,'whisper':28}[name]
+                        segments = [{'samples':wave[a:b], 'start':a/SR,'end':b/SR} for a,b in split_intervals(regions,size)]
+                        if name == 'beats':
+                            for segment in segments: segment['samples'] = beats_windows(segment['samples'])[0]
+                        raw[name] = []
+                        for batch in batches(segments,self.config['models'][name]['batch_size']):
+                            try:
+                                import torch
+                                guard = torch.inference_mode()
+                            except ImportError: guard = nullcontext()
+                            with guard: rows = adapter.predict(batch,input_language)
+                            raw[name].extend(validate_rows(name, rows, batch))
+                    times[name] = time.perf_counter()-tick
+                    update(name,'completed')
+                except ModelNotAvailable:
+                    warnings.append(name+': implementation or checkpoint unavailable')
+                    times[name] = time.perf_counter()-tick; update(name,'unavailable')
+                except Exception:
+                    raw.pop(name,None)
+                    if name == 'silero_vad': speech = None
+                    warnings.append(name+': inference failed; evidence omitted')
+                    times[name] = time.perf_counter()-tick; update(name,'failed')
+                    self.registry.unload(name)
+                finally:
+                    if self.config['low_memory']: self.registry.unload(name)
+                    progress(name,states[name],dict(times),self.registry.status())
+            evidence = filter_evidence(raw,self.config['models'])
+            evidence.update(warnings=warnings,input_language=input_language,duration_seconds=duration)
+            evidence['non_speech_intervals'] = None if speech is None else [{'start':a/SR,'end':b/SR} for a,b in complement(speech,len(wave))]
+            # Do not cache missing/failed evidence: later installation must take effect immediately.
+            if not warnings:
+                self.cache[key] = {'expires':time.monotonic()+self.config['cache_ttl'],'audio_hash':audio_hash,'evidence':copy.deepcopy(evidence)}
+                while len(self.cache)>32: self.cache.pop(next(iter(self.cache)))
+        update('qwen','running'); tick = time.perf_counter()
+        caption = generate(evidence,output_language,self.qwen)
+        times['qwen'] = time.perf_counter()-tick
+        update('qwen','completed' if caption['generation']=='generated_unverified' else caption.get('qwen_state','failed'))
+        update('fusion','running'); tick = time.perf_counter()
+        result = {'evidence':evidence, **caption, 'output_language':output_language}
+        times['fusion'] = time.perf_counter()-tick
+        update('fusion','completed')
+        elapsed = time.perf_counter()-start
+        result['performance'] = {'total_seconds':elapsed,'per_model_seconds':times,'real_time_factor':elapsed/duration,'cache_hit':hit,'models':self.registry.status()}
+        result['stages'] = states
+        return result
