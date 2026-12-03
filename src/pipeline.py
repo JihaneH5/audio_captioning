@@ -61,7 +61,11 @@ class Pipeline:
                     else:
                         regions = ([(0,len(wave))] if self.config['sound_scope']=='all' else complement(speech,len(wave))) if name=='beats' else speech
                         size = SR * {'beats':10,'wavlm':5,'wav2vec2':3,'whisper':28}[name]
-                        segments = [{'samples':wave[a:b], 'start':a/SR,'end':b/SR} for a,b in split_intervals(regions,size)]
+                        intervals = split_intervals(regions,size)
+                        if name == 'beats':
+                            intervals = [(a,b) for a,b in intervals if b-a>=SR or any(a==r[0] for r in regions)]
+                        source_wave = read_audio(path,self.config['max_duration'],resampler='soxr') if name=='beats' else wave
+                        segments = [{'samples':source_wave[a:b], 'start':a/SR,'end':b/SR} for a,b in intervals]
                         if name == 'beats':
                             for segment in segments: segment['samples'] = beats_windows(segment['samples'])[0]
                         raw[name] = []
@@ -87,7 +91,9 @@ class Pipeline:
                     if self.config['low_memory']: self.registry.unload(name)
                     progress(name,states[name],dict(times),self.registry.status())
             evidence = filter_evidence(raw,self.config['models'])
-            evidence.update(warnings=warnings,input_language=input_language,duration_seconds=duration)
+            evidence.update(warnings=list(warnings),input_language=input_language,duration_seconds=duration)
+            if 'beats' in raw and not self.config['models']['beats'].get('thresholds'):
+                evidence['warnings'].append('BEATs uses an unvalidated global threshold; optimized per-class thresholds have not been supplied')
             evidence['non_speech_intervals'] = None if speech is None else [{'start':a/SR,'end':b/SR} for a,b in complement(speech,len(wave))]
             # Do not cache missing/failed evidence: later installation must take effect immediately.
             if not warnings:

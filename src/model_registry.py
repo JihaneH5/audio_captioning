@@ -10,7 +10,7 @@ class ModelRegistry:
             cfg = dict(self.config['models'][name])
             factory = cfg.get('factory')
             if not factory: raise ModelNotAvailable(name + ': adapter not configured')
-            if not cfg.get('checkpoint') or not Path(cfg['checkpoint']).exists():
+            if not cfg.get('bundled') and (not cfg.get('checkpoint') or not Path(cfg['checkpoint']).exists()):
                 raise ModelNotAvailable(name + ': checkpoint missing')
             if cfg.get('device') == 'auto':
                 try:
@@ -21,6 +21,9 @@ class ModelRegistry:
             adapter = getattr(importlib.import_module(module), cls)(cfg)
             if not isinstance(adapter, ModelAdapter): raise TypeError('Invalid adapter contract')
             try: adapter.load()
+            except (ImportError, FileNotFoundError) as exc:
+                adapter.unload()
+                raise ModelNotAvailable(name + ': dependency or local artifact missing') from exc
             except Exception:
                 adapter.unload()
                 raise
@@ -36,5 +39,10 @@ class ModelRegistry:
                 result[name] = {**self.instances[name].health_check(), 'device': self.instances[name].config['device']}
             else:
                 exists = bool(cfg.get('factory') and cfg.get('checkpoint') and Path(cfg['checkpoint']).exists())
+                for required in ('backbone_config','source_dir'):
+                    if cfg.get(required) and not Path(cfg[required]).exists(): exists = False
+                if cfg.get('bundled'):
+                    import importlib.util
+                    exists = importlib.util.find_spec('silero_vad') is not None
                 result[name] = {'status': 'not_loaded' if exists else 'unavailable', 'device': cfg['device']}
         return result

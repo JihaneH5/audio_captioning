@@ -9,6 +9,10 @@ def filter_evidence(raw, configs):
         output = []
         for row in rows:
             item = {'start':row['start'], 'end':row['end'], 'uncertain_estimate':name != 'beats'}
+            if row.get('status') == 'skipped':
+                item.update(status='skipped',reason=row.get('reason','insufficient_audio'))
+                output.append(item)
+                continue
             for field in (['age','gender'] if name == 'wavlm' else ['scores']):
                 scores = row.get(field, {})
                 thresholds = cfg.get('thresholds', {})

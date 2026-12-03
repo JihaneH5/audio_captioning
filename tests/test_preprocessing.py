@@ -26,3 +26,11 @@ def test_corrupt_and_duration(tmp_path):
     with pytest.raises(ValueError):read_audio(path,max_duration=1)
 
 def test_complement(): assert complement([(2,4),(3,6)],10)==[(0,2),(6,10)]
+
+
+def test_beats_resampling_matches_notebook(tmp_path):
+    import soxr
+    samples=np.sin(np.arange(44100,dtype=np.float32)*.03)*.4
+    path=tmp_path/'reference.wav';sf.write(path,samples,44100,subtype='FLOAT')
+    expected=soxr.resample(samples,44100,16000)
+    np.testing.assert_allclose(read_audio(path,resampler='soxr'),expected,atol=1e-7)

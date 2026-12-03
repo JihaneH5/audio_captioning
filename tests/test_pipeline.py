@@ -54,3 +54,20 @@ def test_evidence_cache_skips_acoustic_models(cfg,tmp_path):
     assert second['output_language']=='fr'
     assert second['stages']['beats']=='skipped'
     p.purge('same-audio');assert not p.cache
+
+
+def test_pipeline_beats_discards_subsecond_tail(cfg,tmp_path):
+    class RecordingSound(FixtureSound):
+        received=[]
+        def predict(self,segments,language):
+            self.received.extend(segments)
+            return super().predict(segments,language)
+    cfg['low_memory']=False
+    path=tmp_path/'tail.wav';sf.write(path,np.zeros(170000),16000)
+    p=Pipeline(cfg);p.qwen=FixtureQwen()
+    sound=RecordingSound({'device':'cpu'})
+    p.registry.instances={'silero_vad':TestVAD({'device':'cpu'}),'beats':sound}
+    result=p.run(path,'en','en',lambda *x:None,'tail-audio')
+    assert len(sound.received)==1
+    assert sound.received[0]['end']==10.0
+    assert result['stages']['beats']=='completed'

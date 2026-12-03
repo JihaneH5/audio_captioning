@@ -12,45 +12,51 @@
   "beats_window_seconds": 10,
   "models": {
     "silero_vad": {
-      "factory": null,
+      "factory": "src.models.silero_vad:Adapter",
       "checkpoint": null,
-      "version": "unconfigured",
-      "device": "auto",
+      "version": "silero-vad-6.2.0",
+      "device": "cpu",
       "batch_size": 4,
-      "threshold": 0.5
+      "threshold": 0.5,
+      "bundled": true
     },
     "beats": {
-      "factory": null,
-      "checkpoint": null,
-      "version": "unconfigured",
+      "factory": "src.models.beats:Adapter",
+      "checkpoint": "checkpoints/beats/best.pt",
+      "version": "7ba4111280d38fa6ec98c94b32c72ef8de8a02e4",
       "device": "cpu",
       "batch_size": 4,
       "threshold": 0.5,
       "precision": "float32",
-      "thresholds": {}
+      "thresholds": {},
+      "source_dir": "third_party/unilm/beats",
+      "source_version": "31c5b904ca1bf2afb4c234a6675c683a4e5fc7cd",
+      "thresholds_status": "unvalidated_global_default"
     },
     "wavlm": {
-      "factory": null,
-      "checkpoint": null,
-      "version": "unconfigured",
+      "factory": "src.models.wavlm:Adapter",
+      "checkpoint": "checkpoints/wavlm/agegender_wavlm_commonvoice_best.pt",
+      "version": "714d59592b49d11619cfa4f797f9f92dcee28e2b",
       "device": "auto",
       "batch_size": 4,
-      "threshold": 0.5
+      "threshold": 0.5,
+      "backbone_config": "checkpoints/wavlm/config.json"
     },
     "wav2vec2": {
-      "factory": null,
-      "checkpoint": null,
-      "version": "unconfigured",
+      "factory": "src.models.wav2vec2:Adapter",
+      "checkpoint": "checkpoints/wav2vec2/emotion_wav2vec2_cremad_best.pth",
+      "version": "69fa306b7579e4f4e5f556de33c0ca95108da932",
       "device": "auto",
       "batch_size": 4,
-      "threshold": 0.5
+      "threshold": 0.5,
+      "backbone_config": "checkpoints/wav2vec2/config.json"
     },
     "whisper": {
-      "factory": null,
-      "checkpoint": null,
-      "version": "unconfigured",
+      "factory": "src.models.whisper:Adapter",
+      "checkpoint": "checkpoints/whisper",
+      "version": "973afd24965f72e36ca33b3055d56a652f456b4d",
       "device": "auto",
-      "batch_size": 4,
+      "batch_size": 1,
       "threshold": 0.5
     }
   },
@@ -62,5 +68,6 @@
     "max_tokens": 384,
     "timeout": 60,
     "retries": 1
-  }
+  },
+  "beats_resampler": "soxr_HQ"
 }
