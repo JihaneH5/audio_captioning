@@ -116,7 +116,7 @@ If the desktop service is already running, do not start a second server. Default
 
 ## Launch
 
-The test interface now adapts the supplied `Main.dc.html` design, with microphone recording, WAV/FLAC import, actual API progress and bilingual evidence-based results. See the [step-by-step interface launch and testing guide](docs/interface_testing.md). Open it through Flask, not by double-clicking the original HTML file.
+The test interface now adapts the supplied `Main.dc.html` design, with microphone recording, WAV/FLAC import, actual API progress and English evidence-based results. The test interface fixes input and output to English; the API retains bilingual support. See the [step-by-step interface launch and testing guide](docs/interface_testing.md). Open it through Flask, not by double-clicking the original HTML file.
 
 ```text
 python app.py

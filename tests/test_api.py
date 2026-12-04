@@ -61,3 +61,38 @@ def test_upload_size_limit(client):
     response=c.post('/api/analyze',data={'audio':(wav(),'large.wav')})
     assert response.status_code==413
     assert 'error' in response.json
+
+
+def test_audio_larger_than_multipart_chunk_is_accepted(client):
+    """A real WAV spanning multiple parser chunks must not hit the form-field cap."""
+    c,manager=client
+    stream=io.BytesIO()
+    sf.write(stream,np.zeros(16000*10,dtype=np.float32),16000,format='WAV')
+    assert 64*1024 < stream.tell() < manager.config['max_upload_mb']*1024*1024
+    stream.seek(0)
+    response=c.post('/api/analyze',data={'input_language':'fr','output_language':'en','audio':(stream,'ten-seconds.wav')})
+    assert response.status_code==202,response.json
+
+
+def test_oversized_text_field_is_rejected(client):
+    c,manager=client
+    response=c.post('/api/analyze',data={'input_language':'x'*(1024*1024),'audio':(wav(),'small.wav')})
+    assert response.status_code==413
+    assert 'error' in response.json
+    assert not list((manager.root/'uploads').iterdir())
+
+
+def test_audio_chunk_ending_in_cr_is_accepted(client):
+    """Valid PCM can end a parser chunk in CR, leaving multipart lookbehind bytes."""
+    from werkzeug.test import EnvironBuilder
+    c,manager=client
+    stream=io.BytesIO()
+    sf.write(stream,np.zeros(16000*10,dtype=np.float32),16000,format='WAV')
+    stream.seek(0)
+    builder=EnvironBuilder(method='POST',data={'audio':(stream,'boundary.wav'),'input_language':'en','output_language':'en'})
+    environ=builder.get_environ()
+    payload=bytearray(environ['wsgi.input'].read())
+    payload[65535]=13  # Modify one PCM byte, not a header or multipart delimiter.
+    response=c.post('/api/analyze',data=bytes(payload),content_type=environ['CONTENT_TYPE'])
+    builder.close()
+    assert response.status_code==202,response.json

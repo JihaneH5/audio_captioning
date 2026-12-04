@@ -16,7 +16,6 @@ function stages(values={}){
 function syncControls(){
   const locked=busy||recordingState!=='idle';
   $('analyze').disabled=locked||!file;$('audio-file').disabled=locked;$('clear').disabled=locked||!file;
-  $('input-language').disabled=locked;$('output-language').disabled=locked;
   $('regenerate').disabled=locked||!result;$('delete').disabled=locked||!job;
   $('record').disabled=busy||['requesting','encoding'].includes(recordingState);
 }
@@ -76,7 +75,7 @@ $('analyze').onclick=async()=>{
   if(!file||busy)return;busy=true;syncControls();notice('');clearResults();
   try{
     await removeJob();const data=new FormData();data.append('audio',file);
-    data.append('input_language',$('input-language').value);data.append('output_language',$('output-language').value);
+    data.append('input_language','en');data.append('output_language','en');
     const response=await api('/api/analyze',{method:'POST',body:data});job=response.id;poll(++pollToken);
   }catch(e){notice(e.message);busy=false;syncControls();}
 };
@@ -111,7 +110,7 @@ function show(){
   $('timeline-label').textContent=e.silero_vad===undefined?'VAD unavailable; speech status is unknown.':'Purple: speech · Green: non-speech. '+intervals.map(x=>(x.speech?'Speech ':'Non-speech ')+x.start.toFixed(1)+'–'+x.end.toFixed(1)+' s').join('; ');
   loadModels();
 }
-$('regenerate').onclick=async()=>{busy=true;syncControls();notice('');try{await api('/api/caption/'+job,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({output_language:$('output-language').value})});poll(++pollToken);}catch(e){notice(e.message);busy=false;syncControls();}};
+$('regenerate').onclick=async()=>{busy=true;syncControls();notice('');try{await api('/api/caption/'+job,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({output_language:'en'})});poll(++pollToken);}catch(e){notice(e.message);busy=false;syncControls();}};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(result.caption);notice('Caption copied.');}catch{notice('Clipboard unavailable; select and copy the caption.');}};
 $('download').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='audio-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('delete').onclick=async()=>{busy=true;syncControls();try{await removeJob();clearResults();notice('Server audio, results and evidence cache deleted. The local preview remains available.');}catch(e){notice(e.message);}finally{busy=false;syncControls();}};

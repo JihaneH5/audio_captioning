@@ -1,6 +1,6 @@
 import atexit, os
 from flask import Flask, jsonify
-from werkzeug.exceptions import HTTPException
+from werkzeug.exceptions import HTTPException, RequestEntityTooLarge
 from config import ROOT, load_config
 from api.routes import bp
 from api.jobs import JobManager
@@ -9,12 +9,16 @@ from api.validators import APIError
 def create_app(config=None, manager_factory=JobManager):
     cfg = config or load_config()
     app = Flask(__name__,template_folder=str(ROOT/'templates'),static_folder=str(ROOT/'static'))
-    app.config.update(MAX_CONTENT_LENGTH=cfg['max_upload_mb']*1024*1024,MAX_FORM_MEMORY_SIZE=64*1024)
+    # Allow multipart lookbehind beyond a 64 KiB read chunk; files still stream.
+    app.config.update(MAX_CONTENT_LENGTH=cfg['max_upload_mb']*1024*1024,MAX_FORM_MEMORY_SIZE=512*1024)
     app.extensions['jobs']=manager_factory(cfg)
     atexit.register(app.extensions['jobs'].close)
     app.register_blueprint(bp)
     @app.errorhandler(APIError)
     def api_error(error): return jsonify(error={'message':error.message}),error.status
+    @app.errorhandler(RequestEntityTooLarge)
+    def upload_too_large(error):
+        return jsonify(error={'message':f"Upload exceeds the allowed request limits ({cfg['max_upload_mb']} MB maximum). Choose a smaller WAV/FLAC file and try again."}),413
     @app.errorhandler(HTTPException)
     def http_error(error): return jsonify(error={'message':error.description}),error.code
     @app.errorhandler(Exception)

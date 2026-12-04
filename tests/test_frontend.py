@@ -23,3 +23,14 @@ def test_frontend_control_contract():
     assert '_runtime/' not in page and '<sc-if' not in page and '<sc-for' not in page
     assert 'CLAPCap' not in page and 'emotion2vec' not in page and 'YAMNet' not in page
     assert 'audio-recorder.js' in page
+
+
+def test_test_interface_is_english_only():
+    template=(ROOT/'templates/index.html').read_text(encoding='utf-8')
+    script=(ROOT/'static/js/app.js').read_text(encoding='utf-8')
+    assert 'id="input-language"' not in template
+    assert 'id="output-language"' not in template
+    assert 'FR / EN' not in template
+    assert "data.append('input_language','en')" in script
+    assert "data.append('output_language','en')" in script
+    assert "output_language:'en'" in script

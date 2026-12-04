@@ -30,9 +30,9 @@ Weights remain local and ignored by Git. Downloads require internet access and a
 ## Test a recording
 1. Choose **Import audio** or drop a WAV/FLAC file. The default limits are 120 seconds and 30 MB. MP3/M4A/OGG uploads are not supported.
 2. Alternatively, click **Record audio**, allow microphone access, and click **Stop recording**. Recording automatically stops at the configured duration limit. The browser converts it to mono PCM16 WAV; the server resamples to 16 kHz. Recording requires localhost or HTTPS and browser microphone permission.
-3. Preview the audio, choose the spoken language and caption language, then click **Analyze audio**.
+3. Preview an English recording, then click **Analyze audio**. The test interface fixes both input and output language to English; there are no language selectors.
 4. Inspect actual stage states, transcript, uncertain voice/emotion estimates, environmental sounds, caption, warnings and measured times.
-5. Change the caption language and click **Generate in selected language** to reuse extracted evidence.
+5. Click **Regenerate caption** to generate another English caption using the extracted evidence.
 6. Use **Copy caption** or **Download JSON**. **Delete session** deletes server audio/results/cache; **Clear audio** also clears the local preview.
 
 The waveform/chart CDN and optional Google Fonts need network access. Native audio playback and text evidence remain usable if those assets cannot load. Do not interpret unavailable/skipped stages as valid negative predictions.
@@ -47,3 +47,10 @@ The waveform/chart CDN and optional Google Fonts need network access. Native aud
 - Real API cleanup is covered by the automated lifecycle tests. Microphone capture was not exercised against the user's physical microphone; its WAV encoding is tested separately.
 - The exact `python app.py` launch command was checked with `/api/health`: `status=ok`, `worker_alive=true`. Temporary QA servers were stopped afterward.
 - Real trained-model inference remains unverified here because checkpoints and Ollama are not installed. This UI verification does not establish model accuracy or full-system performance.
+
+## Upload error troubleshooting
+An earlier 64 KiB form-memory limit could falsely reject valid WAV data at multipart chunk boundaries with HTTP 413. The parser allowance is now 512 KiB while the overall request limit remains 30 MB by default. Restart Flask after updating the code. A genuine request over the configured size limit is still rejected with an explicit message. Model availability is independent of upload parsing: missing checkpoints are reported after a valid upload reaches the pipeline.
+
+The interface is now English-only as requested. The API retains its existing bilingual contract for research scripts.
+
+Upload/English-interface regression verification: **41 Python tests passed in 37.29 seconds**. The valid PCM chunk-boundary fixture reproduced HTTP 413 before the fix and returns HTTP 202 afterward; oversized requests/text fields remain rejected. JavaScript syntax checking passed.
