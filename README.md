@@ -1,6 +1,6 @@
 # Enriched Audio Captioning
 
-An evidence-based French/English audio analysis application combining environmental sound recognition, speech analysis and constrained caption generation.
+An evidence-based English audio analysis application combining environmental sound recognition, speech analysis and constrained caption generation.
 
 **Authors:** Hajar LAZIZ and Jihane HAMOUCHI
 **Supervisor:** Prof. Mohamed Amine CHADI
