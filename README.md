@@ -112,7 +112,7 @@ Install [Ollama](https://ollama.com), then run:
 ollama pull llama3.1:8b
 ollama serve
 ```
-If the desktop service is already running, do not start a second server. Default backend is localhost:11434, keep-alive 30 minutes, deterministic decoding, 256-token output limit and bounded timeout. JSON schema and keep-alive follow the [Ollama chat API](https://docs.ollama.com/api/chat). For the local Transformers alternative see the integration guide and [Llama model card](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct).
+If the desktop service is already running, do not start a second server. Default backend is localhost:11434, keep-alive 30 minutes, deterministic decoding, reference-script generation options (temperature 0, context 4096, no explicit num_predict) and a 900-second request timeout. JSON schema and keep-alive follow the [Ollama chat API](https://docs.ollama.com/api/chat). For the local Transformers alternative see the integration guide and [Llama model card](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct).
 
 ## Launch
 
@@ -137,7 +137,7 @@ Open http://127.0.0.1:5000. Waitress runs one web process with threads and one d
 
 Input language accepts `auto`, `en` or `fr`; output accepts `en` or `fr`. The web interface uses automatic input detection and English output. Stage/model keys use `llama`, not `qwen`. Results include `caption`, `text_context`, `textual_tone`, and the compatibility alias `semantic_context`.
 
-WAV and FLAC only; MP3 is disabled until a suitable bounded decoder is configured. Defaults: 30 MB multipart request, 120 seconds audio, four admitted jobs, one active inference, 900-second worker timeout, one-hour job retention, 15-minute evidence cache. Invalid input returns structured errors; full queue returns 429; unknown IDs return 404. Session deletion conservatively resets the worker and can interrupt another active job. Upload filenames never become filesystem paths.
+WAV and FLAC only; MP3 is disabled until a suitable bounded decoder is configured. Defaults: 30 MB multipart request, 120 seconds audio, four admitted jobs, one active inference, 2100-second worker timeout, one-hour job retention, 15-minute evidence cache. Invalid input returns structured errors; full queue returns 429; unknown IDs return 404. Session deletion conservatively resets the worker and can interrupt another active job. Upload filenames never become filesystem paths.
 
 ## Latency and memory strategy
 Persistent mode caches model/processor instances per inference worker; optional warm-up loads configured models. Configurable batches preserve segment order/timestamps. Low-memory mode unloads between stages; choose device placement and batch sizes from measured hardware limits. BEATs remains FP32. New adapter interfaces consume in-memory arrays without per-request subprocesses or NPY/NPZ intermediates; the unchanged local baseline retains its subprocess fallback.
@@ -181,3 +181,11 @@ Qwen2.5 is retained exclusively for independent experiments and is not invoked b
 Kaggle is used for datasets and training, Hugging Face for trained checkpoint distribution, and GitHub for source code, notebooks and documentation. Historical notebooks, `legacy/`, the previous architecture image and `docs/architecture/previous_README.md` may still describe Qwen-based architectures; they are archived scientific work, not the current production specification.
 
 Current installation and measured integration checks are documented in [Llama verification](docs/llama_verification.md). Historical Qwen tests are not evidence of Llama quality.
+
+
+### Match the supplied integration script's captions
+The production `llama.prompt_profile` is `integration_script`. The caption-only functions from the supplied `audio_captioning_final.py` are preserved in `src/fusion/reference_caption.py`: compact evidence digest, duration-weighted age-group range, majority voice/emotion estimates, original few-shot examples, prompt and deterministic style correction. `reference_bridge.py` maps the application's validated evidence into that report format. Examples guide style; the actual recording's evidence supplies the generated answer.
+
+The interface layout and model checkpoints are unchanged. Complete validated voice/emotion distributions are retained for this aggregation; the existing confidence-filtered detail sections still show their original scores. `caption_raw` records the LLM paragraph before the reference style correction. Ollama uses `llama3.1:8b`, JSON mode, no streaming, temperature 0, context 4096 and timeout 900 seconds. `max_tokens: null` omits `num_predict`, matching the source script; `keep_alive: 30m` preserves residency. The worker remains bounded at 2100 seconds for audio processing plus a possible retry.
+
+The same generation recipe does not guarantee byte-identical captions if acoustic evidence, preprocessing, model version or inference environment differs. Strict schema validation and the application's explicit fallback remain enabled. See [reference-profile verification](docs/reference_caption_verification.md).
