@@ -21,6 +21,6 @@ flowchart TD
  R --> U[Caption, evidence and measured timings]
 ```
 
-The branches are logically complementary but run sequentially in one worker to bound GPU concurrency. Stage status is emitted by actual execution. Partial failure retains valid independent evidence. Model rows keep timestamps; non-speech-only BEATs requires VAD. No diarization, source separation or verified speaker identity is claimed. `docs/architecture.md` and `enriched-audio-captioning.png` describe previous research and remain unchanged for provenance; this file is the current architecture.
+One inference process handles one audio job at a time. Silero VAD completes first. On CPU, a configurable bounded thread pool can overlap BEATs, WavLM, Wav2Vec2 and Whisper; Llama starts only after these branches finish. CUDA placement and low-memory mode retain serial acoustic execution. Stage status is emitted by actual execution. Partial failure retains valid independent evidence. Model rows keep timestamps; non-speech-only BEATs requires VAD. No diarization, source separation or verified speaker identity is claimed. `docs/architecture.md` and `enriched-audio-captioning.png` describe previous research and remain unchanged for provenance; this file is the current architecture.
 
 The supplied current diagram is [Llama architecture](llama-audio-captioning.png). Qwen is restricted to offline experimental comparisons.

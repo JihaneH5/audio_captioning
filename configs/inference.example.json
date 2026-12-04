@@ -71,5 +71,9 @@
     "retries": 1,
     "prompt_profile": "integration_script",
     "context_length": 4096
+  },
+  "execution": {
+    "audio_workers": 1,
+    "torch_threads": 4
   }
 }

@@ -104,6 +104,7 @@ function show(){
   const ranked=Object.entries(sounds).sort((a,b)=>b[1]-a[1]);const top=ranked.slice(0,12);
   renderChart('sounds-chart',top.map(x=>x[0]),top.map(x=>x[1]),'Score','#79bdab');$('sound-list').textContent=ranked.map(([k,v])=>k+': '+v.toFixed(3)).join(' · ')||'No accepted environmental predictions.';
   renderChart('times-chart',Object.keys(p.per_model_seconds).map(k=>names[k]||k),Object.values(p.per_model_seconds),'Seconds','#84b7d8');$('times-list').textContent=Object.entries(p.per_model_seconds).map(([k,v])=>(names[k]||k)+': '+v.toFixed(2)+' s').join(' · ');
+  if(p.audio_workers>1)$('times-list').textContent+=' · Parallel stage durations overlap.';
   $('regeneration-time').textContent=result.caption_regeneration?'Latest caption regeneration: '+result.caption_regeneration.seconds.toFixed(2)+' s; acoustic evidence reused.':'';
   $('timeline').replaceChildren();
   const intervals=[...(e.silero_vad||[]).map(x=>({...x,speech:true})),...(e.non_speech_intervals||[])].sort((a,b)=>a.start-b.start);

@@ -1,11 +1,15 @@
+from threading import RLock
 import importlib
 from pathlib import Path
 from .models.base import MissingAdapter, ModelAdapter, ModelNotAvailable
 
 class ModelRegistry:
     """Owned exclusively by one dedicated inference process."""
-    def __init__(self, config): self.config, self.instances = config, {}
+    def __init__(self, config): self.config, self.instances = config, {}; self.lock = RLock()
     def get(self, name):
+        with self.lock:
+            return self._get(name)
+    def _get(self, name):
         if name not in self.instances:
             cfg = dict(self.config['models'][name])
             factory = cfg.get('factory')
@@ -30,9 +34,15 @@ class ModelRegistry:
             self.instances[name] = adapter
         return self.instances[name]
     def unload(self, name):
+        with self.lock:
+            self._unload(name)
+    def _unload(self, name):
         model = self.instances.pop(name, None)
         if model: model.unload()
     def status(self):
+        with self.lock:
+            return self._status()
+    def _status(self):
         result = {}
         for name, cfg in self.config['models'].items():
             if name in self.instances:

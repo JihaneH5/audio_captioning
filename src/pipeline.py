@@ -1,5 +1,7 @@
 import hashlib, json, time, copy
 from contextlib import nullcontext
+from concurrent.futures import ThreadPoolExecutor
+from threading import RLock
 from .model_registry import ModelRegistry
 from .models.base import ModelNotAvailable
 from .models.llama import Llama
@@ -14,6 +16,22 @@ class Pipeline:
     def __init__(self, config):
         self.config, self.registry, self.cache = config, ModelRegistry(config), {}
         self.llama = Llama(config['llama'])
+    def execution_settings(self):
+        settings = self.config.get('execution', {})
+        workers = settings.get('audio_workers', 1)
+        threads = settings.get('torch_threads', 4)
+        if self.config['low_memory']:
+            workers = 1
+        try:
+            import torch
+            cuda = torch.cuda.is_available()
+            if any(c['device'] == 'cuda' or (c['device'] == 'auto' and cuda)
+                   for c in self.config['models'].values()):
+                workers = 1
+        except ImportError:
+            pass
+        return workers, threads
+
     def purge(self, audio_hash=None):
         now = time.monotonic()
         for key, value in list(self.cache.items()):
@@ -21,27 +39,34 @@ class Pipeline:
     def key(self, audio_hash, language):
         settings = {k:v for k,v in self.config.items() if k not in ('llama','runtime','warmup')}
         return hashlib.sha256(json.dumps([audio_hash, language, settings],sort_keys=True).encode()).hexdigest()
-    def run(self, path, input_language, output_language, progress, audio_hash):
+    def run(self, path, input_language, output_language, progress, audio_hash, *, extract_only=False):
         start = time.perf_counter()
         self.purge()
         wave = read_audio(path, self.config['max_duration'])
         duration = len(wave)/SR
         key = self.key(audio_hash, input_language)
         times, states, warnings = {}, {}, []
+        state_lock = RLock()
+        workers, threads = self.execution_settings()
         def update(name,state):
-            states[name] = state
-            progress(name,state,dict(times),self.registry.status())
+            with state_lock:
+                states[name] = state
+                progress(name,state,dict(times),self.registry.status())
+        def record_time(name,tick):
+            with state_lock:
+                times[name] = time.perf_counter()-tick
         if key in self.cache:
             evidence = copy.deepcopy(self.cache[key]['evidence'])
             for name in STAGES[:5]: update(name,'skipped')
             hit = True
         else:
             hit, raw, speech = False, {}, None
-            for name in STAGES[:5]:
+            def execute(name):
+                nonlocal speech
                 if name in ('wavlm','wav2vec2','whisper') and not speech:
-                    update(name,'skipped'); continue
+                    update(name,'skipped'); return
                 if name == 'beats' and self.config['sound_scope'] == 'non_speech' and speech is None:
-                    warnings.append('BEATs non-speech analysis requires available VAD'); update(name,'skipped'); continue
+                    warnings.append('BEATs non-speech analysis requires available VAD'); update(name,'skipped'); return
                 update(name,'running')
                 tick = time.perf_counter()
                 try:
@@ -76,20 +101,38 @@ class Pipeline:
                             except ImportError: guard = nullcontext()
                             with guard: rows = adapter.predict(batch,input_language)
                             raw[name].extend(validate_rows(name, rows, batch))
-                    times[name] = time.perf_counter()-tick
+                    record_time(name,tick)
                     update(name,'completed')
                 except ModelNotAvailable:
                     warnings.append(name+': implementation or checkpoint unavailable')
-                    times[name] = time.perf_counter()-tick; update(name,'unavailable')
+                    record_time(name,tick); update(name,'unavailable')
                 except Exception:
                     raw.pop(name,None)
                     if name == 'silero_vad': speech = None
                     warnings.append(name+': inference failed; evidence omitted')
-                    times[name] = time.perf_counter()-tick; update(name,'failed')
+                    record_time(name,tick); update(name,'failed')
                     self.registry.unload(name)
                 finally:
                     if self.config['low_memory']: self.registry.unload(name)
-                    progress(name,states[name],dict(times),self.registry.status())
+                    update(name,states[name])
+            execute('silero_vad')
+            # Silero can alter PyTorch's process-wide CPU thread setting at load.
+            # Set our budget once here, before any concurrent prediction starts.
+            try:
+                import torch
+                torch.set_num_threads(threads)
+            except ImportError:
+                pass
+            if workers == 1:
+                for name in STAGES[1:5]: execute(name)
+            else:
+                with ThreadPoolExecutor(max_workers=workers, thread_name_prefix='audio') as pool:
+                    # Start the longest branch first so shorter models overlap it.
+                    futures = [pool.submit(execute,name) for name in ('whisper','beats','wavlm','wav2vec2')]
+                    for future in futures: future.result()
+            # Preserve original evidence order, regardless of completion order.
+            raw = {name:raw[name] for name in STAGES[:5] if name in raw}
+            warnings.sort()
             evidence = filter_evidence(raw,self.config['models'])
             evidence.update(warnings=list(warnings),input_language=input_language,duration_seconds=duration)
             if 'beats' in raw and not self.config['models']['beats'].get('thresholds'):
@@ -99,6 +142,11 @@ class Pipeline:
             if not warnings:
                 self.cache[key] = {'expires':time.monotonic()+self.config['cache_ttl'],'audio_hash':audio_hash,'evidence':copy.deepcopy(evidence)}
                 while len(self.cache)>32: self.cache.pop(next(iter(self.cache)))
+        acoustic_seconds = time.perf_counter()-start
+        if extract_only:
+            return {'analysis_scope':'acoustic_only','evidence':evidence,'stages':states,
+                    'performance':{'acoustic_seconds':acoustic_seconds,'per_model_seconds':times,
+                                   'cache_hit':hit,'audio_workers':workers,'torch_threads':threads}}
         update('llama','running'); tick = time.perf_counter()
         caption = generate(evidence,output_language,self.llama)
         times['llama'] = time.perf_counter()-tick
@@ -108,6 +156,6 @@ class Pipeline:
         times['fusion'] = time.perf_counter()-tick
         update('fusion','completed')
         elapsed = time.perf_counter()-start
-        result['performance'] = {'total_seconds':elapsed,'per_model_seconds':times,'real_time_factor':elapsed/duration,'cache_hit':hit,'models':self.registry.status()}
+        result['performance'] = {'total_seconds':elapsed,'per_model_seconds':times,'real_time_factor':elapsed/duration,'cache_hit':hit,'models':self.registry.status(),'acoustic_seconds':acoustic_seconds,'audio_workers':workers,'torch_threads':threads}
         result['stages'] = states
         return result
