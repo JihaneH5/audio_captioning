@@ -2,24 +2,24 @@ import hashlib, json, time, copy
 from contextlib import nullcontext
 from .model_registry import ModelRegistry
 from .models.base import ModelNotAvailable
-from .models.qwen import Qwen
+from .models.llama import Llama
 from .preprocessing import SR, read_audio, complement, split_intervals, beats_windows, batches
 from .fusion.validation import validate_rows
 from .fusion.evidence import filter_evidence
 from .fusion.caption_generator import generate
 
-STAGES = ['silero_vad','beats','wavlm','wav2vec2','whisper','qwen','fusion']
+STAGES = ['silero_vad','beats','wavlm','wav2vec2','whisper','llama','fusion']
 
 class Pipeline:
     def __init__(self, config):
         self.config, self.registry, self.cache = config, ModelRegistry(config), {}
-        self.qwen = Qwen(config['qwen'])
+        self.llama = Llama(config['llama'])
     def purge(self, audio_hash=None):
         now = time.monotonic()
         for key, value in list(self.cache.items()):
             if value['expires'] <= now or value['audio_hash'] == audio_hash: del self.cache[key]
     def key(self, audio_hash, language):
-        settings = {k:v for k,v in self.config.items() if k not in ('qwen','runtime','warmup')}
+        settings = {k:v for k,v in self.config.items() if k not in ('llama','runtime','warmup')}
         return hashlib.sha256(json.dumps([audio_hash, language, settings],sort_keys=True).encode()).hexdigest()
     def run(self, path, input_language, output_language, progress, audio_hash):
         start = time.perf_counter()
@@ -99,10 +99,10 @@ class Pipeline:
             if not warnings:
                 self.cache[key] = {'expires':time.monotonic()+self.config['cache_ttl'],'audio_hash':audio_hash,'evidence':copy.deepcopy(evidence)}
                 while len(self.cache)>32: self.cache.pop(next(iter(self.cache)))
-        update('qwen','running'); tick = time.perf_counter()
-        caption = generate(evidence,output_language,self.qwen)
-        times['qwen'] = time.perf_counter()-tick
-        update('qwen','completed' if caption['generation']=='generated_unverified' else caption.get('qwen_state','failed'))
+        update('llama','running'); tick = time.perf_counter()
+        caption = generate(evidence,output_language,self.llama)
+        times['llama'] = time.perf_counter()-tick
+        update('llama','completed' if caption['generation']=='generated_unverified' else caption.get('llm_state','failed'))
         update('fusion','running'); tick = time.perf_counter()
         result = {'evidence':evidence, **caption, 'output_language':output_language}
         times['fusion'] = time.perf_counter()-tick

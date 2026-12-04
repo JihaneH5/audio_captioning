@@ -16,9 +16,11 @@ flowchart TD
  T --> F
  V --> F
  F --> K[Private expiring evidence cache]
- K --> Q[Qwen2.5 context, tone and caption]
+ K --> Q[Llama 3.1 8B context, tone and caption]
  Q --> R[JSON validation / factual fallback]
  R --> U[Caption, evidence and measured timings]
 ```
 
-The branches are logically complementary but run sequentially in one worker to bound GPU concurrency. Stage status is emitted by actual execution. Partial failure retains valid independent evidence. Model rows keep timestamps; non-speech-only BEATs requires VAD. No diarization, source separation or verified speaker identity is claimed. `docs/architecture.md` and the existing architecture PNG describe previous research and remain unchanged for provenance; this file is the current architecture.
+The branches are logically complementary but run sequentially in one worker to bound GPU concurrency. Stage status is emitted by actual execution. Partial failure retains valid independent evidence. Model rows keep timestamps; non-speech-only BEATs requires VAD. No diarization, source separation or verified speaker identity is claimed. `docs/architecture.md` and `enriched-audio-captioning.png` describe previous research and remain unchanged for provenance; this file is the current architecture.
+
+The supplied current diagram is [Llama architecture](llama-audio-captioning.png). Qwen is restricted to offline experimental comparisons.

@@ -10,15 +10,15 @@ Master in Artificial Intelligence — Faculty of Sciences Semlalia, Cadi Ayyad U
 A general caption can omit speech content, vocal expression or background sounds. This project investigates whether complementary specialized detectors, confidence filtering and explicit late fusion produce richer descriptions without unsupported claims. Objectives include reproducible preprocessing, inspectable evidence, bilingual output, measured latency and controlled future caption-quality evaluation.
 
 ## Current implementation status
-The Flask application, isolated inference worker, queue, evidence processing, Qwen backends, dashboard and software tests are implemented. Jihane's three training notebooks are now included under `notebooks/training/`, with provenance hashes in `docs/notebook_provenance.json`. Production adapters load her published BEATs, WavLM and Wav2Vec2 checkpoints using strict state-dict matching. Silero and Whisper adapters are also provided. Weights remain on Hugging Face and are downloaded explicitly, never committed to Git.
+The Flask application, isolated inference worker, queue, evidence processing, Llama backends, dashboard and software tests are implemented. Jihane's three training notebooks are now included under `notebooks/training/`, with provenance hashes in `docs/notebook_provenance.json`. Production adapters load her published BEATs, WavLM and Wav2Vec2 checkpoints using strict state-dict matching. Silero and Whisper adapters are also provided. Weights remain on Hugging Face and are downloaded explicitly, never committed to Git.
 
 The optimized BEATs per-class thresholds and newer evaluation manifest are still missing. The configured global threshold is clearly identified as unvalidated. Checkpoint loading and software verification do not constitute a full caption-quality evaluation. See [current verification](docs/verification.md).
 
 ## Updated architecture
 
-![Enriched audio captioning architecture: Silero VAD, BEATs, WavLM, Wav2Vec2, Whisper, Qwen2.5 and multimodal fusion](docs/architecture/enriched-audio-captioning.png)
+![Enriched audio captioning architecture: Silero VAD, BEATs, WavLM, Wav2Vec2, Whisper, Llama 3.1 8B and multimodal fusion](docs/architecture/llama-audio-captioning.png)
 
-Audio → mono 16 kHz → Silero VAD → complementary environmental and speech evidence → confidence-filtered late fusion → Qwen2.5 → caption + structured JSON.
+Audio → mono 16 kHz → Silero VAD → complementary environmental and speech evidence → confidence-filtered late fusion → Llama 3.1 8B → caption + structured JSON.
 
 | Model | Role | Integration requirement |
 |---|---|---|
@@ -27,7 +27,7 @@ Audio → mono 16 kHz → Silero VAD → complementary environmental and speech 
 | WavLM | Estimated age group and gender-related voice labels | Exact team dual-head model and checkpoint |
 | Wav2Vec2 | Estimated vocal emotion | Team CREMA-D classifier and checkpoint |
 | Whisper | French/English transcription | Local processor/model and adapter |
-| Qwen2.5-3B | Semantic context, textual tone and enriched caption | Ollama preferred; local Transformers alternative |
+| Llama 3.1 8B | Semantic context, textual tone and enriched caption | Ollama preferred; local Transformers alternative |
 
 BEATs retains raw-amplitude FP32 inference and 10-second framing/tiling. Configure full-audio or VAD-derived non-speech analysis. PANNs, YAMNet and previous captioning experiments remain preserved at their historical paths and are not production dependencies. [Current diagram](docs/architecture/current.md); [previous research plan](docs/architecture/previous_README.md).
 
@@ -58,7 +58,7 @@ The **earlier BEATs notebook** separately reported **67.60% evaluation mAP**. Do
 ```text
 app.py / config.py        Flask factory and deployment configuration
 src/                      preprocessing, pipeline, registry, profiler, engine
-  models/                 trained-model adapters and Qwen backend
+  models/                 trained-model adapters and Llama backend
   fusion/                 evidence, prompts, schema validation, caption generation
 api/                      routes, bounded jobs, upload validation
 static/ / templates/      responsive scientific dashboard
@@ -109,10 +109,10 @@ Follow [integration_guide.md](docs/integration_guide.md) and [model_contracts.md
 ## Ollama setup
 Install [Ollama](https://ollama.com), then run:
 ```text
-ollama pull qwen2.5:3b
+ollama pull llama3.1:8b
 ollama serve
 ```
-If the desktop service is already running, do not start a second server. Default backend is localhost:11434, keep-alive 10 minutes, deterministic decoding, 384-token output limit and bounded timeout. JSON schema and keep-alive follow the [Ollama chat API](https://docs.ollama.com/api/chat). For the local Transformers alternative see the integration guide and [Qwen model card](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct).
+If the desktop service is already running, do not start a second server. Default backend is localhost:11434, keep-alive 30 minutes, deterministic decoding, 256-token output limit and bounded timeout. JSON schema and keep-alive follow the [Ollama chat API](https://docs.ollama.com/api/chat). For the local Transformers alternative see the integration guide and [Llama model card](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct).
 
 ## Launch
 
@@ -135,7 +135,9 @@ Open http://127.0.0.1:5000. Waitress runs one web process with threads and one d
 | GET | `/api/health` | Worker liveness; does not imply model readiness |
 | DELETE | `/api/jobs/<id>` | Delete audio/results and purge worker cache |
 
-WAV and FLAC only; MP3 is disabled until a suitable bounded decoder is configured. Defaults: 30 MB multipart request, 120 seconds audio, four admitted jobs, one active inference, 300-second worker timeout, one-hour job retention, 15-minute evidence cache. Invalid input returns structured errors; full queue returns 429; unknown IDs return 404. Session deletion conservatively resets the worker and can interrupt another active job. Upload filenames never become filesystem paths.
+Input language accepts `auto`, `en` or `fr`; output accepts `en` or `fr`. The web interface uses automatic input detection and English output. Stage/model keys use `llama`, not `qwen`. Results include `caption`, `text_context`, `textual_tone`, and the compatibility alias `semantic_context`.
+
+WAV and FLAC only; MP3 is disabled until a suitable bounded decoder is configured. Defaults: 30 MB multipart request, 120 seconds audio, four admitted jobs, one active inference, 900-second worker timeout, one-hour job retention, 15-minute evidence cache. Invalid input returns structured errors; full queue returns 429; unknown IDs return 404. Session deletion conservatively resets the worker and can interrupt another active job. Upload filenames never become filesystem paths.
 
 ## Latency and memory strategy
 Persistent mode caches model/processor instances per inference worker; optional warm-up loads configured models. Configurable batches preserve segment order/timestamps. Low-memory mode unloads between stages; choose device placement and batch sizes from measured hardware limits. BEATs remains FP32. New adapter interfaces consume in-memory arrays without per-request subprocesses or NPY/NPZ intermediates; the unchanged local baseline retains its subprocess fallback.
@@ -161,5 +163,21 @@ Pending: optimized BEATs thresholds and evaluation manifest, exact environment p
 - [wav2vec 2.0](https://arxiv.org/abs/2006.11477)
 - [Whisper](https://github.com/openai/whisper)
 - [Silero VAD](https://github.com/snakers4/silero-vad)
-- [Qwen2.5-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct)
+- [Llama 3.1 8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
 - [FSD50K](https://zenodo.org/records/4060432), [Common Voice](https://commonvoice.mozilla.org/), [CREMA-D](https://github.com/CheyneyComputerScience/CREMA-D), [Clotho](https://zenodo.org/records/4783391)
+
+
+### Llama caption integration and existing interface
+The interface retains its original design and all model result sections. Above them, Llama generates one enriched paragraph from the available evidence. Input language is detected automatically by Whisper; the interface and caption remain English. Regenerate Caption reuses the extracted acoustic evidence.
+
+The Llama JSON contract is `caption`, `text_context`, `textual_tone`; `semantic_context` remains a compatibility alias in API results. Strict JSON validation, bounded retry and private diagnostic logging are enabled. Restart Flask after a code/configuration update. See [Llama verification notes](docs/interface_testing.md#llama-production-migration).
+
+
+## Production architecture and research baselines
+Llama 3.1 8B is the production model for semantic context, textual tone and enriched caption generation. Structured evidence is aggregated and confidence-filtered **before** the Llama request. BEATs analyses the full recording, including sounds overlapping speech. The final output is one coherent descriptive paragraph plus structured JSON; the existing detailed interface sections remain available.
+
+Qwen2.5 is retained exclusively for independent experiments and is not invoked by normal analysis or caption regeneration. Experiment A compares the full proposed system against Whisper transcription plus Qwen. Experiment B sends identical structured multimodal evidence to Llama and Qwen. Neither experiment has measured superiority; see [comparison protocol](results/comparisons/README.md).
+
+Kaggle is used for datasets and training, Hugging Face for trained checkpoint distribution, and GitHub for source code, notebooks and documentation. Historical notebooks, `legacy/`, the previous architecture image and `docs/architecture/previous_README.md` may still describe Qwen-based architectures; they are archived scientific work, not the current production specification.
+
+Current installation and measured integration checks are documented in [Llama verification](docs/llama_verification.md). Historical Qwen tests are not evidence of Llama quality.

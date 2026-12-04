@@ -1,12 +1,16 @@
 import math
 import jsonschema
-CAPTION_SCHEMA = {'type':'object','required':['caption','semantic_context','textual_tone'],
- 'additionalProperties':False,'properties':{k:{'type':'string','maxLength':4000} for k in ['caption','semantic_context','textual_tone']}}
+CAPTION_SCHEMA = {'type':'object','required':['caption','text_context','textual_tone'],
+ 'additionalProperties':False,'properties':{k:{'type':'string','maxLength':4000} for k in ['caption','text_context','textual_tone']}}
 
 def validate_caption(value):
+    # Accept the historical API name only when the canonical field is absent.
+    if isinstance(value, dict) and 'semantic_context' in value and 'text_context' not in value:
+        value = dict(value)
+        value['text_context'] = value.pop('semantic_context')
     jsonschema.validate(value, CAPTION_SCHEMA)
     if not value['caption'].strip(): raise ValueError('Empty caption')
-    return value
+    return {**value, 'semantic_context': value['text_context']}
 
 def validate_rows(name, rows, segments):
     if not isinstance(rows, list) or len(rows) != len(segments): raise ValueError('Adapter must preserve segment count')

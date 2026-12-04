@@ -12,7 +12,7 @@ class JobManager:
         self.jobs, self.pending, self.active = {}, deque(), None
         from src.model_registry import ModelRegistry
         self.models = ModelRegistry(config).status()
-        self.models['qwen'] = {'status':'checking'}
+        self.models['llama'] = {'status':'checking'}
         self.root = Path(config['runtime']); (self.root/'uploads').mkdir(parents=True,exist_ok=True)
         for name in ('outputs','cache'): (self.root/name).mkdir(exist_ok=True)
         # OS lock prevents accidental duplicate web workers/model copies for this runtime.
@@ -59,7 +59,7 @@ class JobManager:
             if item['state']!='completed': raise APIError('Job is not completed',409)
             if len(self.pending)+(self.active is not None)>=self.config['queue_capacity']: raise APIError('Inference queue is full',429)
             item.update(kind='caption',output_language=language,state='pending',updated=time.monotonic())
-            item['stages']['qwen']='pending'; item['stages']['fusion']='pending'
+            item['stages']['llama']='pending'; item['stages']['fusion']='pending'
             self.pending.append(job)
     def delete(self,job):
         with self.lock:

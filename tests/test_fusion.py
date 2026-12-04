@@ -22,7 +22,7 @@ def test_malformed_retry():
         config={'retries':1}
         calls=0
         def predict(self,messages):self.calls+=1;raise ValueError('Malformed output')
-    model=TestLLM();result=generate({},'en',model)
+    model=TestLLM();result=generate({'silero_vad':[{'start':0,'end':1}]},'en',model)
     assert model.calls==2;assert result['generation']=='factual_fallback'
 
 def test_bad_scores():
@@ -34,3 +34,17 @@ def test_complete_class_threshold_mapping():
     with pytest.raises(ValueError):filter_evidence(raw,{'beats':{'threshold':.5,'thresholds':{'rain':.7}}})
     result=filter_evidence(raw,{'beats':{'threshold':.5,'thresholds':{'rain':.9,'wind':.8}}})
     assert result['beats'][0]['scores']=={'wind':.9}
+
+
+def test_canonical_caption_schema_and_private_errors():
+    assert validate_caption({'caption':'Evidence', 'text_context':'context', 'textual_tone':''})['semantic_context']=='context'
+    with pytest.raises(Exception):
+        validate_caption({'caption':'Evidence','text_context':3,'textual_tone':''})
+    with pytest.raises(Exception):
+        validate_caption({'caption':'Evidence','text_context':'','semantic_context':'conflict','textual_tone':''})
+
+
+def test_empty_evidence_does_not_prompt_hallucination():
+    class NeverCalled:
+        def predict(self, messages): raise AssertionError('No evidence to describe')
+    assert generate({'silero_vad':[]},'en',NeverCalled())['llm_state']=='skipped'

@@ -12,7 +12,7 @@ def about(): return render_template('about.html')
 def analysis(): return render_template('analysis.html',max_duration=manager().config['max_duration'],max_upload_mb=manager().config['max_upload_mb'])
 @bp.post('/api/analyze')
 def analyze():
-    input_language = language(request.form.get('input_language','fr'))
+    input_language = language(request.form.get('input_language','auto'), allow_auto=True)
     output_language = language(request.form.get('output_language','fr'))
     upload = request.files.get('audio')
     if not upload or not upload.filename: raise APIError('An audio file is required')

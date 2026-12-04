@@ -38,14 +38,14 @@ class FixtureSound(ModelAdapter):
     def predict(self,segments,language):
         return [{'start':s['start'],'end':s['end'],'scores':{str(i):0.0 for i in range(200)}} for s in segments]
 
-class FixtureQwen:
+class FixtureLlama:
     config={'retries':0}
     def predict(self,messages):raise RuntimeError('LLM disabled in software test')
 
 def test_evidence_cache_skips_acoustic_models(cfg,tmp_path):
     cfg['low_memory']=False
     path=tmp_path/'audio.wav';sf.write(path,np.zeros(16000),16000)
-    p=Pipeline(cfg);p.qwen=FixtureQwen()
+    p=Pipeline(cfg);p.llama=FixtureLlama()
     p.registry.instances={'silero_vad':TestVAD({'device':'cpu'}),'beats':FixtureSound({'device':'cpu'})}
     first=p.run(path,'en','en',lambda *x:None,'same-audio')
     assert first['performance']['cache_hit'] is False
@@ -64,7 +64,7 @@ def test_pipeline_beats_discards_subsecond_tail(cfg,tmp_path):
             return super().predict(segments,language)
     cfg['low_memory']=False
     path=tmp_path/'tail.wav';sf.write(path,np.zeros(170000),16000)
-    p=Pipeline(cfg);p.qwen=FixtureQwen()
+    p=Pipeline(cfg);p.llama=FixtureLlama()
     sound=RecordingSound({'device':'cpu'})
     p.registry.instances={'silero_vad':TestVAD({'device':'cpu'}),'beats':sound}
     result=p.run(path,'en','en',lambda *x:None,'tail-audio')

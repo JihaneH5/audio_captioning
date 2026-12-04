@@ -1,3 +1,9 @@
+import logging
+import jsonschema
+from requests import RequestException
+from ..models.base import ModelNotAvailable
+
+logger = logging.getLogger(__name__)
 from .prompts import messages
 
 def fallback(evidence, language):
@@ -8,15 +14,28 @@ def fallback(evidence, language):
     if speech is not None:
         text += (' Parole détectée.' if fr else 'Speech detected.') if speech else (' Aucune parole détectée.' if fr else 'No speech detected.')
     if evidence.get('warnings'): text += ' Analyse incomplète.' if fr else ' Analysis incomplete.'
-    return {'caption':text,'semantic_context':'','textual_tone':'','generation':'factual_fallback'}
+    return {'caption':text,'semantic_context':'','text_context':'','textual_tone':'','generation':'factual_fallback'}
 
-def generate(evidence, language, qwen):
+def generate(evidence, language, llm):
     if language not in ('fr','en'): raise ValueError('Unsupported language')
+    has_transcript = any(row.get('text', '').strip() for row in evidence.get('whisper', []))
+    has_sounds = any(row.get('scores') for row in evidence.get('beats', []))
+    if not has_transcript and not has_sounds and not evidence.get('silero_vad'):
+        return {**fallback(evidence, language), 'llm_state': 'skipped'}
     state = 'failed'
-    for _ in range(min(2, qwen.config.get('retries',1)+1)):
-        try: return {**qwen.predict(messages(evidence, language)), 'generation':'generated_unverified'}
+    for attempt in range(min(2, llm.config.get('retries', 1) + 1)):
+        try:
+            prompt = messages(evidence, language)
+            if attempt:
+                prompt[0]['content'] += ' The previous response was invalid. Return a short complete JSON object, no markdown, with all three required string fields.'
+            prediction = llm.predict(prompt)
+            if not has_transcript:
+                prediction.update(text_context='', semantic_context='', textual_tone='')
+            return {**prediction, 'generation': 'generated_unverified'}
         except Exception as exc:
-            from requests import ConnectionError, Timeout
-            from ..models.base import ModelNotAvailable
-            state = 'unavailable' if isinstance(exc,(ConnectionError,Timeout,ModelNotAvailable)) else 'failed'
-    return {**fallback(evidence, language), 'qwen_state':state}
+            # Do not log exception messages: schema errors can include private evidence.
+            logger.warning('LLM attempt=%d error_type=%s', attempt + 1, type(exc).__name__)
+            state = 'unavailable' if isinstance(exc, (RequestException, ModelNotAvailable)) else 'failed'
+            if not isinstance(exc, (ValueError, jsonschema.ValidationError)):
+                break
+    return {**fallback(evidence, language), 'llm_state': state}

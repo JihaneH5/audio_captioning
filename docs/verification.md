@@ -1,5 +1,7 @@
 # Integration verification — 2026-12-03
 
+> Historical report. For the current Llama production integration, see [Llama verification](llama_verification.md). The installation limitations below describe the earlier checkout.
+
 ## Scope and provenance
 The existing remote feature branch at `aed8599` was fast-forwarded before adding the newly supplied notebooks and adapters. Existing Git history, source scaffolds, figures and research files were preserved. The earlier implementation record is retained in `verification_initial_scaffold.md` as a historical record, not a claim about this verification run.
 

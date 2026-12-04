@@ -31,6 +31,14 @@ def test_test_interface_is_english_only():
     assert 'id="input-language"' not in template
     assert 'id="output-language"' not in template
     assert 'FR / EN' not in template
-    assert "data.append('input_language','en')" in script
+    assert "data.append('input_language','auto')" in script
     assert "data.append('output_language','en')" in script
     assert "output_language:'en'" in script
+
+
+def test_unified_caption_keeps_model_sections():
+    template=(ROOT/'templates/index.html').read_text(encoding='utf-8')
+    assert 'id="advanced-analysis"' not in template
+    assert template.index('id="caption"') < template.index('id="transcript"')
+    for section in ('transcript', 'context', 'tone', 'emotion', 'voice', 'sound-list', 'timeline'):
+        assert 'id="'+section+'"' in template
