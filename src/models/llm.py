@@ -49,7 +49,7 @@ class LanguageModel:
 
         cfg = self.config
 
-        max_tokens = int(cfg.get("max_tokens", 384))
+        max_tokens = cfg.get("max_tokens", 384)
 
         # ==========================================
         # BACKEND 1: OLLAMA
@@ -70,11 +70,13 @@ class LanguageModel:
                 "keep_alive": cfg.get("keep_alive", "30m"),
                 "options": {
                     "temperature": 0,
-                    "num_predict": max_tokens,
+
                     "num_ctx": cfg.get("context_length", 4096)
                 }
             }
 
+            if max_tokens is not None:
+                payload['options']['num_predict'] = int(max_tokens)
             try:
 
                 response = requests.post(
@@ -142,7 +144,7 @@ class LanguageModel:
 
                 result = self.model.generate(
                     inputs,
-                    max_new_tokens=max_tokens,
+                    max_new_tokens=int(max_tokens or 500),
                     do_sample=False
                 )
 

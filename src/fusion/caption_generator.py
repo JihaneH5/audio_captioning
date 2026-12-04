@@ -22,14 +22,19 @@ def generate(evidence, language, llm):
     has_sounds = any(row.get('scores') for row in evidence.get('beats', []))
     if not has_transcript and not has_sounds and not evidence.get('silero_vad'):
         return {**fallback(evidence, language), 'llm_state': 'skipped'}
+    reference = llm.config.get('prompt_profile') == 'integration_script'
     state = 'failed'
     for attempt in range(min(2, llm.config.get('retries', 1) + 1)):
         try:
-            prompt = messages(evidence, language)
+            from . import reference_bridge
+            prompt = reference_bridge.messages(evidence,language) if reference else messages(evidence, language)
             if attempt:
                 prompt[0]['content'] += ' The previous response was invalid. Return a short complete JSON object, no markdown, with all three required string fields.'
             prediction = llm.predict(prompt)
-            if not has_transcript:
+            if reference:
+                prediction['caption_raw'] = prediction['caption']
+                prediction['caption'] = reference_bridge.style(prediction['caption'], evidence)
+            if not has_transcript and not reference:
                 prediction.update(text_context='', semantic_context='', textual_tone='')
             return {**prediction, 'generation': 'generated_unverified'}
         except Exception as exc:

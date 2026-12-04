@@ -2,7 +2,7 @@
   "max_duration": 120,
   "max_upload_mb": 30,
   "queue_capacity": 4,
-  "job_timeout": 900,
+  "job_timeout": 2100,
   "retention_seconds": 3600,
   "cache_ttl": 900,
   "low_memory": false,
@@ -66,8 +66,10 @@
     "url": "http://localhost:11434",
     "model": "llama3.1:8b",
     "keep_alive": "30m",
-    "timeout": 300,
-    "max_tokens": 256,
-    "retries": 1
+    "timeout": 900,
+    "max_tokens": null,
+    "retries": 1,
+    "prompt_profile": "integration_script",
+    "context_length": 4096
   }
 }

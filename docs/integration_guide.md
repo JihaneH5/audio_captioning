@@ -33,3 +33,6 @@ Still required for scientific reproducibility: all 200 validation-selected BEATs
 WavLM reconstructs the notebook's weighted hidden-layer pooling with both 256-unit heads and strict state matching. Its backbone config is downloaded separately at a pinned revision, without downloading redundant pretrained weights. The original architecture class is preserved in `src/models/wavlm_architecture.py`; production initialization uses config-only construction to avoid network calls.
 
 BEATs imports the notebook's actual tagger definition in `src/models/beats_architecture.py`. Inference runs in eval mode and FP32; training-only augmentation is disabled by eval mode. Ten-second windows tile short recordings and skip trailing sub-second windows. Wav2Vec2 uses the exact six-label ordering and normalization/padding transform. Whisper defaults to batch size one pending batch parity validation. Keep `low_memory=true` until memory use is measured.
+
+## Reference caption profile
+The default `llama.prompt_profile=integration_script` preserves the supplied final script's few-shot prompt and style pass. `max_tokens=null` intentionally omits Ollama num_predict; timeout is 900 seconds. Complete classifier distributions are retained solely for the original aggregation, without changing the displayed threshold-filtered fields. See [verification](reference_caption_verification.md).

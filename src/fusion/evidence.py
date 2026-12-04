@@ -20,6 +20,12 @@ def filter_evidence(raw, configs):
                     raise ValueError('Per-class thresholds must cover the complete BEATs vocabulary')
                 accepted = {k:v for k,v in scores.items() if v >= thresholds.get(k, cfg['threshold'])}
                 item[field] = accepted
+                if name == 'beats':
+                    item['caption_thresholds'] = {k:thresholds.get(k,cfg['threshold']) for k in accepted}
+                else:
+                    # Preserve complete validated distributions for the reference
+                    # caption aggregation; UI confidence filtering is unchanged.
+                    item.setdefault('caption_distributions',{})[field] = dict(scores)
                 if name != 'beats' and len(accepted)>1: item['ambiguous'] = True
             output.append(item)
         filtered[name] = output
