@@ -5,11 +5,11 @@ from .validators import APIError, language, validate_audio
 bp = Blueprint('web',__name__)
 def manager(): return current_app.extensions['jobs']
 @bp.get('/')
-def index(): return render_template('index.html')
+def index(): return render_template('index.html',max_duration=manager().config['max_duration'],max_upload_mb=manager().config['max_upload_mb'])
 @bp.get('/about')
 def about(): return render_template('about.html')
 @bp.get('/analysis')
-def analysis(): return render_template('analysis.html')
+def analysis(): return render_template('analysis.html',max_duration=manager().config['max_duration'],max_upload_mb=manager().config['max_upload_mb'])
 @bp.post('/api/analyze')
 def analyze():
     input_language = language(request.form.get('input_language','fr'))

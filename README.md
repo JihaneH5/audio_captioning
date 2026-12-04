@@ -115,6 +115,9 @@ ollama serve
 If the desktop service is already running, do not start a second server. Default backend is localhost:11434, keep-alive 10 minutes, deterministic decoding, 384-token output limit and bounded timeout. JSON schema and keep-alive follow the [Ollama chat API](https://docs.ollama.com/api/chat). For the local Transformers alternative see the integration guide and [Qwen model card](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct).
 
 ## Launch
+
+The test interface now adapts the supplied `Main.dc.html` design, with microphone recording, WAV/FLAC import, actual API progress and bilingual evidence-based results. See the [step-by-step interface launch and testing guide](docs/interface_testing.md). Open it through Flask, not by double-clicking the original HTML file.
+
 ```text
 python app.py
 ```
