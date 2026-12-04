@@ -5,7 +5,8 @@ from src.preprocessing import read_audio
 class APIError(Exception):
     def __init__(self, message, status=400): self.message, self.status = message, status
 
-def language(value):
+def language(value, allow_auto=False):
+    if allow_auto and value == 'auto': return value
     if value not in ('en','fr'): raise APIError('Language must be en or fr')
     return value
 

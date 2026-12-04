@@ -14,7 +14,7 @@ if __name__=='__main__':
     cfg=load_config();cfg['low_memory']=False
     pipeline=Pipeline(cfg)
     if any(v['status']=='unavailable' for v in pipeline.registry.status().values()):parser.error('Model integrations/checkpoints missing; no AI benchmark generated')
-    if pipeline.qwen.health_check()['status']=='unavailable':parser.error('Qwen unavailable')
+    if pipeline.llama.health_check()['status']=='unavailable':parser.error('Llama unavailable')
     digest=hashlib.sha256(Path(args.audio).read_bytes()).hexdigest();rows=[]
     try:
         import torch
@@ -24,8 +24,8 @@ if __name__=='__main__':
     for i in range(args.runs):
         pipeline.cache.clear() # warm-model measurements must not be evidence cache hits
         result=pipeline.run(args.audio,'en','en',lambda *x:None,digest)
-        if result['evidence']['warnings'] or result['generation']!='generated_unverified':raise SystemExit('Incomplete inference; no benchmark summary written')
-        rows.append(result['performance'])
+        if any(state in ('failed','unavailable') for state in result['stages'].values()) or result['generation']!='generated_unverified':raise SystemExit('Incomplete inference; no benchmark summary written')
+        rows.append({**result['performance'], 'warnings':result['evidence']['warnings']})
     cached=pipeline.run(args.audio,'en','fr',lambda *x:None,digest)['performance']
     warm=[r['total_seconds'] for r in rows[1:]]
     report={'hardware':platform.platform(),'config':cfg,'audio_sha256':digest,'cold_start_seconds':rows[0]['total_seconds'],'warm_median_seconds':statistics.median(warm),'warm_p95_seconds':percentile(warm,.95),'requests':rows,'cache_request':cached,'peak_gpu_allocated_bytes':torch.cuda.max_memory_allocated() if gpu else None,'limitations':['PyTorch memory excludes Ollama GPU allocation; use external GPU telemetry for total system memory.','No legacy comparison performed automatically.']}

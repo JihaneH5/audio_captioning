@@ -2,10 +2,10 @@
   "max_duration": 120,
   "max_upload_mb": 30,
   "queue_capacity": 4,
-  "job_timeout": 300,
+  "job_timeout": 900,
   "retention_seconds": 3600,
   "cache_ttl": 900,
-  "low_memory": true,
+  "low_memory": false,
   "warmup": [],
   "sound_scope": "all",
   "sample_rate": 16000,
@@ -60,14 +60,14 @@
       "threshold": 0.5
     }
   },
-  "qwen": {
+  "beats_resampler": "soxr_HQ",
+  "llama": {
     "backend": "ollama",
-    "url": "http://127.0.0.1:11434",
-    "model": "qwen2.5:3b",
-    "keep_alive": "10m",
-    "max_tokens": 384,
-    "timeout": 60,
+    "url": "http://localhost:11434",
+    "model": "llama3.1:8b",
+    "keep_alive": "30m",
+    "timeout": 300,
+    "max_tokens": 256,
     "retries": 1
-  },
-  "beats_resampler": "soxr_HQ"
+  }
 }

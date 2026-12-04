@@ -10,7 +10,7 @@ def worker(config, incoming, outgoing):
         except Exception: pass
         finally:
             if config['low_memory']: pipeline.registry.unload(name)
-    outgoing.put({'event':'models','models':{**pipeline.registry.status(),'qwen':pipeline.qwen.health_check()}})
+    outgoing.put({'event':'models','models':{**pipeline.registry.status(),'llama':pipeline.llama.health_check()}})
     while True:
         try: command = incoming.get(timeout=1)
         except Empty:
@@ -27,18 +27,19 @@ def worker(config, incoming, outgoing):
                 import time
                 tick = time.perf_counter()
                 result = dict(command['result'])
-                progress('qwen','running',{},pipeline.registry.status())
-                result.update(generate(result['evidence'],command['output_language'],pipeline.qwen))
+                result.pop('llm_state', None)
+                progress('llama','running',{},pipeline.registry.status())
+                result.update(generate(result['evidence'],command['output_language'],pipeline.llama))
                 elapsed = time.perf_counter()-tick
-                state = 'completed' if result['generation']=='generated_unverified' else result.get('qwen_state','failed')
-                progress('qwen',state,{'qwen':elapsed},pipeline.registry.status())
-                progress('fusion','completed',{'qwen':elapsed},pipeline.registry.status())
+                state = 'completed' if result['generation']=='generated_unverified' else result.get('llm_state','failed')
+                progress('llama',state,{'llama':elapsed},pipeline.registry.status())
+                progress('fusion','completed',{'llama':elapsed},pipeline.registry.status())
                 result['output_language'] = command['output_language']
                 result['caption_regeneration'] = {'seconds':elapsed,'reused_evidence':True}
-                result['stages']['qwen'] = state
+                result['stages']['llama'] = state
             else:
                 result = pipeline.run(command['path'],command['input_language'],command['output_language'],progress,command['hash'])
-            outgoing.put({'event':'models','models':{**pipeline.registry.status(),'qwen':pipeline.qwen.health_check()}})
+            outgoing.put({'event':'models','models':{**pipeline.registry.status(),'llama':pipeline.llama.health_check()}})
             outgoing.put({'id':job,'event':'completed','result':result})
         except Exception:
             outgoing.put({'id':job,'event':'failed','error':'Inference failed; inspect configuration and trusted adapter contracts'})

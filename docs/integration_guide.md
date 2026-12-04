@@ -12,8 +12,8 @@ Hajar's branch provides orchestration, API, UI, contracts, configuration, tests 
 6. Run `python scripts/check_environment.py`, `python -m pytest -q` and your model-specific equivalence tests. No model-specific parity test can pass without actual artifacts.
 7. Start `python app.py`. Verify `/api/models`, upload a consented WAV/FLAC and inspect warnings/evidence. Only then enable persistent mode or increase batch size based on measured memory.
 
-## Qwen
-Install Ollama and run `ollama pull qwen2.5:3b`, then keep the service running locally. Configuration sets `keep_alive`, generation limit, JSON schema and request timeout. One request produces context, textual tone and caption; malformed output is retried once. Transformers alternative: install optional model dependencies, set `qwen.backend` to `transformers` and `qwen.local_path` to the complete locally downloaded Qwen2.5-3B-Instruct directory. The alternative intentionally defaults to CPU FP32; benchmark its memory before use.
+## Llama
+Install Ollama and run `ollama pull llama3.1:8b`, then keep the service running locally. Configuration sets `keep_alive`, generation limit, JSON schema and request timeout. One request produces context, textual tone and caption; malformed output is retried once. Transformers alternative: install optional model dependencies, set `llama.backend` to `transformers` and `llama.local_path` to the complete locally downloaded Llama 3.1 8B-Instruct directory. The alternative intentionally defaults to CPU FP32; benchmark its memory before use.
 
 ## Deployment and privacy
 Run **one** `python app.py` process (Waitress threads); the factory creates one dedicated inference child. An OS-held runtime lock prevents a second process using the same runtime directory. Do not use Flask reloader or multiple Gunicorn workers. Multiple hosts/runtimes require an external shared queue and GPU scheduler, not this local deployment.

@@ -23,14 +23,14 @@ Stop the application before installing dependencies or model assets:
 .\.venv\Scripts\python.exe scripts/verify_models.py
 ```
 
-Install Ollama separately, then run `ollama pull qwen2.5:3b`. Keep the Ollama service running; use `ollama serve` only if it is not already running. Restart `.\.venv\Scripts\python.exe app.py` after installing the models.
+Install Ollama separately, then run `ollama pull llama3.1:8b`. Keep the Ollama service running; use `ollama serve` only if it is not already running. Restart `.\.venv\Scripts\python.exe app.py` after installing the models.
 
 Weights remain local and ignored by Git. Downloads require internet access and available disk space; they do not occur during an analysis request. `verify_models.py` checks strict loading, not scientific accuracy. Missing models are visibly marked unavailable, and the caption may be a factual fallback. See the README for remaining threshold/evaluation requirements. CPU inference can be slow; the configured worker timeout is 300 seconds and can be adjusted in a local configuration.
 
 ## Test a recording
 1. Choose **Import audio** or drop a WAV/FLAC file. The default limits are 120 seconds and 30 MB. MP3/M4A/OGG uploads are not supported.
 2. Alternatively, click **Record audio**, allow microphone access, and click **Stop recording**. Recording automatically stops at the configured duration limit. The browser converts it to mono PCM16 WAV; the server resamples to 16 kHz. Recording requires localhost or HTTPS and browser microphone permission.
-3. Preview an English recording, then click **Analyze audio**. The test interface fixes both input and output language to English; there are no language selectors.
+3. Preview an English or French recording, then click **Analyze audio**. Whisper detects the input language automatically; the caption and interface remain English, without language selectors.
 4. Inspect actual stage states, transcript, uncertain voice/emotion estimates, environmental sounds, caption, warnings and measured times.
 5. Click **Regenerate caption** to generate another English caption using the extracted evidence.
 6. Use **Copy caption** or **Download JSON**. **Delete session** deletes server audio/results/cache; **Clear audio** also clears the local preview.
@@ -54,3 +54,18 @@ An earlier 64 KiB form-memory limit could falsely reject valid WAV data at multi
 The interface is now English-only as requested. The API retains its existing bilingual contract for research scripts.
 
 Upload/English-interface regression verification: **41 Python tests passed in 37.29 seconds**. The valid PCM chunk-boundary fixture reproduced HTTP 413 before the fix and returns HTTP 202 afterward; oversized requests/text fields remain rejected. JavaScript syntax checking passed.
+
+
+## Qwen integration correction
+The manually edited Qwen prompt requested `text_context`, while the original prompt and strict schema required `semantic_context`. A live Ollama response reproduced the resulting `jsonschema.ValidationError`. The prompt now consistently requests `caption`, `text_context`, and `textual_tone`; the validator checks those fields and returns `semantic_context` as a backwards-compatible API alias. Unknown fields, wrong types and empty captions remain invalid.
+
+The existing visual design and all individual model sections remain visible, following the user's latest instruction. The main caption is a coherent paragraph combining supported model evidence, above those sections. No CSS, fonts or hero illustration were replaced.
+
+Ollama uses configured timeout, keep-alive and token limits. One controlled malformed-response retry is allowed; failures log error types/schema rules without transcripts. No-evidence input uses a factual fallback without asking an LLM to invent a scene. Caption regeneration reuses acoustic evidence.
+
+`low_memory: true` unloads acoustic models after each stage, explaining "Not resident". The example now uses `false` to retain one copy per inference worker, verified on this 32 GB CPU machine. On machines with insufficient RAM/VRAM, set it back to `true` before starting. The worker timeout is 900 seconds, allowing audio inference plus at most two 300-second LLM calls; requests are still bounded. This is a timeout correction, not a speedup claim.
+
+No optimized BEATs threshold file was found locally or in the published Hugging Face repository listing. The global-threshold warning remains. Speech-overlapping Human_voice is retained in detailed evidence but omitted as a duplicate background event in the caption prompt.
+
+## Llama production migration
+Production uses `llama3.1:8b` under the `llama` configuration key. The preceding Qwen failure diagnosis is historical and motivated the shared schema correction. Qwen is now an offline baseline only. The supplied Llama architecture diagram is in `docs/architecture/llama-audio-captioning.png`.

@@ -2,7 +2,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const settings=JSON.parse($('app-settings').textContent);
-const names={silero_vad:'Silero VAD',beats:'BEATs',wavlm:'WavLM',wav2vec2:'Wav2Vec2',whisper:'Whisper',qwen:'Qwen2.5',fusion:'Multimodal fusion'};
+const names={silero_vad:'Silero VAD',beats:'BEATs',wavlm:'WavLM',wav2vec2:'Wav2Vec2',whisper:'Whisper',llama:'Llama 3.1 8B',fusion:'Multimodal fusion'};
 let file=null,job=null,result=null,busy=false,recordingState='idle',pollTimer=null,pollToken=0;
 function notice(text){$('notice').textContent=text;}
 function stages(values={}){
@@ -75,7 +75,7 @@ $('analyze').onclick=async()=>{
   if(!file||busy)return;busy=true;syncControls();notice('');clearResults();
   try{
     await removeJob();const data=new FormData();data.append('audio',file);
-    data.append('input_language','en');data.append('output_language','en');
+    data.append('input_language','auto');data.append('output_language','en');
     const response=await api('/api/analyze',{method:'POST',body:data});job=response.id;poll(++pollToken);
   }catch(e){notice(e.message);busy=false;syncControls();}
 };
@@ -93,9 +93,10 @@ function estimates(id,rows,fields){
 function show(){
   $('results').hidden=false;$('caption').textContent=result.caption;$('generation').textContent=result.generation.replaceAll('_',' ');
   const e=result.evidence,p=result.performance;
+  $('total-time').textContent='Total processing time: '+p.total_seconds.toFixed(2)+' s';
   $('warnings').textContent=(e.warnings||[]).join('\n');$('evidence').textContent=JSON.stringify(e,null,2);
   $('transcript').textContent=(e.whisper||[]).map(x=>x.text||'').join(' ')||'No transcription available.';
-  $('context').textContent=result.semantic_context||'No supported semantic context.';$('tone').textContent=result.textual_tone||'No supported textual tone.';
+  $('context').textContent=result.text_context||result.semantic_context||'No supported semantic context.';$('tone').textContent=result.textual_tone||'No supported textual tone.';
   estimates('voice',e.wavlm,[['age','Age group'],['gender','Voice label']]);estimates('emotion',e.wav2vec2,[['scores','Vocal expression']]);
   const devices=Object.values(p.models).filter(x=>x.status==='ready').map(x=>x.device).filter((v,i,a)=>v&&a.indexOf(v)===i).join(' / ');
   $('metrics').replaceChildren(...[[p.total_seconds.toFixed(2)+' s','Initial analysis time'],[p.real_time_factor.toFixed(3),'Real-Time Factor'],[p.cache_hit?'Hit':'Miss','Evidence cache'],[devices||'Not resident','Currently loaded devices']].map(([value,label])=>{const d=document.createElement('div');d.className='metric';const a=document.createElement('strong'),b=document.createElement('span');a.textContent=value;b.textContent=label;d.append(a,b);return d;}));
