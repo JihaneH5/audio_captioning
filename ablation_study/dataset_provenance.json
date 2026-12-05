@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "esc_revision": "33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6",
+  "archive_sha256": "39fde525e59672dc6d1551919b1478f724438a95aa55f874b576be21967e6c23",
+  "source_duplicates": 0,
+  "speaker_reuse": 0,
+  "fsd_dev_ids_excluded": 40966,
+  "fsd_ground_truth_sha256": "db2396260a7b1fb06feb6ccac71685794fc89917d71c3a8d64a1de85c2cc0ebf",
+  "ground_truth_policy": "No AI predictions used as reference. Negative sound labels are not exhaustively annotated."
+}

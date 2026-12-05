@@ -1,0 +1,9 @@
+cache/
+.env/
+__pycache__/
+*.pyc
+runtime/
+*.part
+
+*.tmp
+*.inspect.ndjson
