@@ -1,0 +1,72 @@
+{
+  "audio_id": "U04",
+  "config_hash": "7a30a5c5a92e691249e9f7ecbfad79cc365da9909e8136b4c5790360647968f3",
+  "audio_sha256": "caab85d6a5c74eff2cbccc3f5f88784fac93d63615ff7a181746455cce7a96be",
+  "raw": {
+    "wavlm": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "age": {
+          "fifties": 0.010182054713368416,
+          "forties": 0.06518912315368652,
+          "sixties_plus": 0.01350304577499628,
+          "teens": 0.025927234441041946,
+          "thirties": 0.16190364956855774,
+          "twenties": 0.7232949137687683
+        },
+        "gender": {
+          "female": 0.9708380699157715,
+          "male": 0.029161931946873665
+        }
+      },
+      {
+        "start": 5.0,
+        "end": 5.015,
+        "status": "skipped",
+        "reason": "too_short_or_silent"
+      }
+    ],
+    "wav2vec2": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "scores": {
+          "angry": 0.0474935881793499,
+          "disgust": 0.445636123418808,
+          "fear": 0.17205828428268433,
+          "happy": 0.3167100250720978,
+          "neutral": 0.0012309389421716332,
+          "sad": 0.016870997846126556
+        }
+      },
+      {
+        "start": 3.0,
+        "end": 5.015,
+        "scores": {
+          "angry": 0.14236612617969513,
+          "disgust": 0.11513975262641907,
+          "fear": 0.5565924048423767,
+          "happy": 0.17901282012462616,
+          "neutral": 0.0006859433487989008,
+          "sad": 0.006202938966453075
+        }
+      }
+    ],
+    "whisper": [
+      {
+        "start": 0.0,
+        "end": 5.015,
+        "text": "See what I am so far away, I know of the world I'm looking for."
+      }
+    ]
+  },
+  "duration_seconds": 5.015,
+  "per_model_seconds": {
+    "wavlm": 1.1145240000005288,
+    "wav2vec2": 1.456220399999438,
+    "whisper": 6.044886799998494
+  },
+  "wall_seconds": 8.61752830000114,
+  "no_vad": true
+}
