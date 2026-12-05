@@ -2,7 +2,7 @@
 import sys,copy,json
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from core import make_report,prompt,original
+from core import make_report,prompt,original,fallback
 
 def fixtures():
     raw={'silero_vad':[{'start':0,'end':1}],
@@ -16,7 +16,7 @@ def test_removal_before_prompt_and_style():
     cached,nv=fixtures();cfg={'beats_threshold':.3}
     for variant,strings in [('A1',['LEAK_SOUND']),('A2',['LEAK_AGE','LEAK_GENDER']),('A3',['LEAK_EMOTION']),('A4',['LEAK_TRANSCRIPT'])]:
         report=make_report(cached,variant,cfg,nv);messages,_=prompt(report,variant)
-        joined=json.dumps([report,messages,original.enforce_style('A voice speaks.',report)])
+        joined=json.dumps([report,messages,original.enforce_style('A voice speaks.',report),fallback(report,variant)])
         assert all(s not in joined for s in strings)
     assert 'LEAK_SOUND' in json.dumps(cached)
 

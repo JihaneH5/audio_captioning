@@ -1,0 +1,94 @@
+{
+  "audio_id": "U01",
+  "config_hash": "7a30a5c5a92e691249e9f7ecbfad79cc365da9909e8136b4c5790360647968f3",
+  "audio_sha256": "c6bc4201a1a60b7e38f3ff295f9705baab34aa2d7c00278a002b71c4f4dbb4b8",
+  "raw": {
+    "wavlm": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "age": {
+          "fifties": 0.954857349395752,
+          "forties": 0.004278453532606363,
+          "sixties_plus": 0.000901463907212019,
+          "teens": 0.0008769423002377152,
+          "thirties": 0.005380151327699423,
+          "twenties": 0.03370553255081177
+        },
+        "gender": {
+          "female": 0.9997994303703308,
+          "male": 0.00020063118427060544
+        }
+      },
+      {
+        "start": 5.0,
+        "end": 8.2,
+        "age": {
+          "fifties": 0.008999927900731564,
+          "forties": 0.0023310219403356314,
+          "sixties_plus": 1.2101800166419707e-05,
+          "teens": 0.008755887858569622,
+          "thirties": 0.025701163336634636,
+          "twenties": 0.9541999101638794
+        },
+        "gender": {
+          "female": 0.9998830556869507,
+          "male": 0.00011688366794260219
+        }
+      }
+    ],
+    "wav2vec2": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "scores": {
+          "angry": 0.9890679717063904,
+          "disgust": 0.00104146683588624,
+          "fear": 0.003367888741195202,
+          "happy": 0.0025359452702105045,
+          "neutral": 0.0034003930632025003,
+          "sad": 0.0005863116239197552
+        }
+      },
+      {
+        "start": 3.0,
+        "end": 6.0,
+        "scores": {
+          "angry": 0.9884328246116638,
+          "disgust": 0.0025821425952017307,
+          "fear": 0.0035480922088027,
+          "happy": 0.0045097703114151955,
+          "neutral": 0.0005608778446912766,
+          "sad": 0.000366348831448704
+        }
+      },
+      {
+        "start": 6.0,
+        "end": 8.2,
+        "scores": {
+          "angry": 0.12907083332538605,
+          "disgust": 0.004322458058595657,
+          "fear": 0.13836348056793213,
+          "happy": 0.6587581038475037,
+          "neutral": 0.06357387453317642,
+          "sad": 0.005911222193390131
+        }
+      }
+    ],
+    "whisper": [
+      {
+        "start": 0.0,
+        "end": 8.2,
+        "text": "She screamed and shouted, too, with a terrific volume of sound, which doubtless caused the hearts of the fugitives to quake within them."
+      }
+    ]
+  },
+  "duration_seconds": 8.2,
+  "per_model_seconds": {
+    "wavlm": 1.9350064000000202,
+    "wav2vec2": 1.7851072000003114,
+    "whisper": 6.545175300000665
+  },
+  "wall_seconds": 10.26721439999983,
+  "no_vad": true
+}

@@ -1,5 +1,5 @@
 """Reference-aware metrics and paired descriptive statistics; no human ratings fabricated."""
-import argparse,csv,json,re,sys,random,math
+import argparse,csv,json,re,sys,random,math,hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'cache/analysis_deps'))
@@ -38,6 +38,10 @@ def bootstrap(delta):
     return tuple(np.percentile(m,[2.5,97.5]))
 
 def main(split='test'):
+    protocol=ROOT/'evaluation_protocol.json'
+    if split=='test' and protocol.exists():
+        for rel,digest in json.loads(protocol.read_text())['sha256'].items():
+            assert hashlib.sha256((ROOT/rel).read_bytes()).hexdigest()==digest,'Evaluation protocol changed: '+rel
     annotations={r['audio_id']:r for r in csv.DictReader((ROOT/'annotations.csv').open(encoding='utf-8'))}
     manifest=[r for r in json.loads((ROOT/'manifest.json').read_text()) if r['split']==('tuning' if split=='pilot' else split)]
     if split=='pilot':manifest=manifest[:3]
@@ -57,8 +61,13 @@ def main(split='test'):
             coverage=[v for v in (wordcoverage,soundcoverage) if np.isfinite(v)]
             try:meteor=meteor_score([ref],hyp) if hyp else 0.
             except LookupError:meteor=np.nan
+            syntax_valid=np.nan
+            if variant!='A10':
+                try:
+                    json.loads(r['raw_responses'][-1]);syntax_valid=1.
+                except (ValueError,IndexError):syntax_valid=0.
             observed_llm=r['seconds'] if not r['request_cache_hit'] and variant!='A10' else np.nan
-            row.update(generation=r['generation'],fallback_rate=float(r['generation']=='factual_template_llm_failed'),generation_success=float(r['generation']=='generated_unverified') if variant!='A10' else np.nan,valid_json=float(r['valid_json']) if r['valid_json'] is not None else np.nan,
+            row.update(generation=r['generation'],fallback_rate=float(r['generation']=='factual_template_llm_failed'),generation_success=float(r['generation']=='generated_unverified') if variant!='A10' else np.nan,valid_json=syntax_valid,schema_valid_json=float(r['valid_json']) if r['valid_json'] is not None else np.nan,
                 wer=distance(trans,pred)/len(trans) if trans and variant!='A4' else np.nan,
                 environmental_precision_proxy=precision if truth else np.nan,environmental_recall=recall,environmental_f1_proxy=sound_f1,
                 bleu_constructed=sentence_bleu([ref],hyp,smoothing_function=SmoothingFunction().method1) if hyp else 0.,meteor_constructed=meteor,rouge_l_constructed=rouge(ref,hyp),
@@ -76,7 +85,7 @@ def main(split='test'):
                     timings.append(dict(audio_id=record['audio_id'],category=record['category'],mode=mode,model=model,seconds=seconds,rtf=seconds/record['duration'],note='measured extraction; includes loading on first use; reused across variants'))
     pd.DataFrame(timings).to_csv(output/'acoustic_timings.csv',index=False)
     frame=pd.DataFrame(rows)
-    required=['fallback_rate','generation_success','valid_json','wer','environmental_precision_proxy','environmental_recall','environmental_f1_proxy','bleu_constructed','meteor_constructed','rouge_l_constructed','coverage_proxy','unsupported_sound_indicator','uncached_generation_seconds','uncached_generation_rtf','vocal_expression_accuracy','vocal_expression_macro_f1','age_accuracy','voice_label_accuracy','cider']
+    required=['fallback_rate','generation_success','valid_json','schema_valid_json','wer','environmental_precision_proxy','environmental_recall','environmental_f1_proxy','bleu_constructed','meteor_constructed','rouge_l_constructed','coverage_proxy','unsupported_sound_indicator','uncached_generation_seconds','uncached_generation_rtf','vocal_expression_accuracy','vocal_expression_macro_f1','age_accuracy','voice_label_accuracy','cider']
     for c in required:
         if c not in frame:frame[c]=np.nan
     frame.to_csv(output/'per_recording.csv',index=False)
@@ -94,11 +103,11 @@ def main(split='test'):
     summary=pd.DataFrame(summaries);comparison=pd.DataFrame(paired);summary.to_csv(output/'summary.csv',index=False);comparison.to_csv(output/'paired_bootstrap.csv',index=False)
     summary[summary.category=='overall'].to_latex(output/'overall.tex',index=False,float_format='%.3f',longtable=True,na_rep='NA')
     overall=summary[summary.category=='overall']
-    for metric,title in [('coverage_proxy','Lexical information coverage (proxy)'),('unsupported_sound_indicator','Potential unsupported sound claims (proxy)'),('bleu_constructed','BLEU against constructed references'),('uncached_generation_seconds','Uncached LLM generation latency (s)'),('generation_success','Generation success rate'),('environmental_f1_proxy','Environmental sound F1 (restricted proxy)'),('wer','Mean recording-level WER'),('meteor_constructed','METEOR against constructed references'),('rouge_l_constructed','ROUGE-L against constructed references'),('valid_json','Strict JSON validity'),('fallback_rate','LLM failure fallback rate')]:
+    for metric,title in [('coverage_proxy','Lexical information coverage (proxy)'),('unsupported_sound_indicator','Potential unsupported sound claims (proxy)'),('bleu_constructed','BLEU against constructed references'),('uncached_generation_seconds','Uncached LLM generation latency (s)'),('generation_success','Generation success rate'),('environmental_f1_proxy','Environmental sound F1 (restricted proxy)'),('wer','Mean recording-level WER'),('meteor_constructed','METEOR against constructed references'),('rouge_l_constructed','ROUGE-L against constructed references'),('valid_json','Syntactic JSON validity'),('schema_valid_json','Strict schema-valid JSON rate'),('fallback_rate','LLM failure fallback rate')]:
         vals=overall[overall.metric==metric].set_index('variant').reindex(VARIANTS)
         if not vals['mean'].notna().any():continue
-        fig,ax=plt.subplots(figsize=(7.2,3.5));ax.bar(VARIANTS,vals['mean'],color=['#245b63' if v=='A0' else '#91b9bd' for v in VARIANTS]);ax.set_ylabel(title);ax.spines[['top','right']].set_visible(False);fig.tight_layout();fig.savefig(output/(metric+'.png'),dpi=300);fig.savefig(output/(metric+'.pdf'));plt.close(fig)
-    ci=comparison[(comparison.category=='overall')&(comparison.metric=='coverage_proxy')].set_index('variant').reindex(VARIANTS[1:]);fig,ax=plt.subplots(figsize=(7.2,3.5));y=ci.mean_paired_difference.to_numpy();lo=ci.ci95_low.to_numpy();hi=ci.ci95_high.to_numpy();ax.errorbar(VARIANTS[1:],y,yerr=[np.maximum(0,y-lo),np.maximum(0,hi-y)],fmt='o',color='#245b63',capsize=4);ax.axhline(0,color='gray',lw=1);ax.set_ylabel('Paired coverage-proxy difference vs A0\n95% bootstrap CI');fig.tight_layout();fig.savefig(output/'paired_coverage.png',dpi=300);fig.savefig(output/'paired_coverage.pdf');plt.close(fig)
+        fig,ax=plt.subplots(figsize=(7.2,3.5));ax.bar(VARIANTS,vals['mean'],color=['#245b63' if v=='A0' else '#91b9bd' for v in VARIANTS]);ax.set_ylabel(title);ax.set_title(f'{split.title()}: {len(manifest)} recordings',fontsize=10);ax.set_xticks(range(len(VARIANTS)),[f'{v}\n(n={int(vals.loc[v,"n"])})' for v in VARIANTS],fontsize=8);ax.spines[['top','right']].set_visible(False);fig.tight_layout();fig.savefig(output/(metric+'.png'),dpi=300);fig.savefig(output/(metric+'.pdf'));plt.close(fig)
+    ci=comparison[(comparison.category=='overall')&(comparison.metric=='coverage_proxy')].set_index('variant').reindex(VARIANTS[1:]);fig,ax=plt.subplots(figsize=(7.2,3.5));y=ci.mean_paired_difference.to_numpy();lo=ci.ci95_low.to_numpy();hi=ci.ci95_high.to_numpy();ax.vlines(np.arange(len(y)),lo,hi,color='#245b63');ax.scatter(np.arange(len(y)),y,color='#245b63');ax.plot(np.arange(len(y)),lo,'_',color='#245b63');ax.plot(np.arange(len(y)),hi,'_',color='#245b63');ax.set_xticks(np.arange(len(y)),VARIANTS[1:]);ax.set_title(f'{split.title()}: paired recordings, available observations',fontsize=10);ax.axhline(0,color='gray',lw=1);ax.set_ylabel('Paired coverage-proxy difference vs A0\n95% bootstrap CI');fig.tight_layout();fig.savefig(output/'paired_coverage.png',dpi=300);fig.savefig(output/'paired_coverage.pdf');plt.close(fig)
     order=list(range(len(blind)));random.Random(42).shuffle(order);br=[];kr=[]
     for n,i in enumerate(order,1):
         blind_id=f'R{n:03}';br.append({'blind_id':blind_id,**blind[i]});kr.append(dict(blind_id=blind_id,audio_id=key[i][0],variant=key[i][1]))

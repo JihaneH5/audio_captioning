@@ -1,0 +1,13 @@
+{
+  "purpose": "Pre-test reference and evaluation-method lock; no test inference has begun",
+  "sha256": {
+    "annotations.csv": "a84a8d4bf6ce06aa169c45368ba74ae2a6a89378a07aaf00f41aaa8306136406",
+    "manifest.json": "d10d500616db6822f3dbe49acb29b4fcb8e7b2c9cee55535c27328a96ef7650e",
+    "METRICS.md": "f12e6813626d84ee33260013ab9292ccc41b64698dcf170413126a48184f51b2",
+    "scripts/analyze.py": "08c91e9d46bb06db6c5390c36a1ca26fd24a7bf1c518cd5e42cc384148e3e9d1"
+  },
+  "bootstrap_repetitions": 10000,
+  "seed": 42,
+  "threshold_selection": "original global BEATs 0.3 retained",
+  "reference_verification": "constructed captions and mixture audibility pending human review"
+}

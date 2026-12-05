@@ -86,6 +86,7 @@ def main(split='test'):
         code("observations[observations.unsupported_sound_indicator == 1][['audio_id','variant','caption','unsupported_sound_labels']]"),
         code("from IPython.display import display, Image\ndisplay(Image(filename=str(analysis / 'paired_coverage.png')))"),
         md('## Interpretation\nRead REPORT.md. Blinded ratings are intentionally blank. No automatic metric here verifies demographic identity, emotional state, semantic faithfulness or human fluency.')]
+    for i,cell in enumerate(cells):cell['id']=f'cell-{i:02}'
     nb=dict(cells=cells,metadata=dict(kernelspec=dict(display_name='Python 3',language='python',name='python3'),language_info=dict(name='python',version='3.11')),nbformat=4,nbformat_minor=5)
     (ROOT/'statistical_analysis.ipynb').write_text(json.dumps(nb,indent=2),encoding='utf-8')
     print('Report and notebook generated from recorded observations')

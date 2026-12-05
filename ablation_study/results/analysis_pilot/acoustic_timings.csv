@@ -1,0 +1,25 @@
+audio_id,category,mode,model,seconds,rtf,note
+U01,speech_only,normal,silero_vad,1.394735199999559,0.1700896585365316,measured extraction; includes loading on first use; reused across variants
+U01,speech_only,normal,beats,5.847446199999467,0.7131031951218864,measured extraction; includes loading on first use; reused across variants
+U01,speech_only,normal,wavlm,41.32542430000012,5.039685890243918,measured extraction; includes loading on first use; reused across variants
+U01,speech_only,normal,wav2vec2,6.362384200000633,0.7759005121951993,measured extraction; includes loading on first use; reused across variants
+U01,speech_only,normal,whisper,16.841231000000334,2.053808658536626,measured extraction; includes loading on first use; reused across variants
+U01,speech_only,no_vad,wavlm,1.9350064000000202,0.23597639024390493,measured extraction; includes loading on first use; reused across variants
+U01,speech_only,no_vad,wav2vec2,1.7851072000003114,0.217696000000038,measured extraction; includes loading on first use; reused across variants
+U01,speech_only,no_vad,whisper,6.545175300000665,0.7981921097561787,measured extraction; includes loading on first use; reused across variants
+U02,sounds_only,normal,silero_vad,0.20309610000003886,0.04061922000000777,measured extraction; includes loading on first use; reused across variants
+U02,sounds_only,normal,beats,1.6214442999998937,0.32428885999997875,measured extraction; includes loading on first use; reused across variants
+U02,sounds_only,normal,wavlm,0.0,0.0,measured extraction; includes loading on first use; reused across variants
+U02,sounds_only,normal,wav2vec2,0.0,0.0,measured extraction; includes loading on first use; reused across variants
+U02,sounds_only,normal,whisper,0.0,0.0,measured extraction; includes loading on first use; reused across variants
+U02,sounds_only,no_vad,wavlm,1.0847477999996045,0.21694955999992088,measured extraction; includes loading on first use; reused across variants
+U02,sounds_only,no_vad,wav2vec2,1.347097400000166,0.26941948000003324,measured extraction; includes loading on first use; reused across variants
+U02,sounds_only,no_vad,whisper,5.6311955000001035,1.1262391000000207,measured extraction; includes loading on first use; reused across variants
+U03,speech_and_sounds,normal,silero_vad,0.2534648999999263,0.03268406189554175,measured extraction; includes loading on first use; reused across variants
+U03,speech_and_sounds,normal,beats,1.2579771999999139,0.16221498388135575,measured extraction; includes loading on first use; reused across variants
+U03,speech_and_sounds,normal,wavlm,1.9354333000001134,0.2495723146357335,measured extraction; includes loading on first use; reused across variants
+U03,speech_and_sounds,normal,wav2vec2,1.7322759999997288,0.22337537072852726,measured extraction; includes loading on first use; reused across variants
+U03,speech_and_sounds,normal,whisper,6.535735599999498,0.842776995486718,measured extraction; includes loading on first use; reused across variants
+U03,speech_and_sounds,no_vad,wavlm,1.852182399999947,0.23883718891037356,measured extraction; includes loading on first use; reused across variants
+U03,speech_and_sounds,no_vad,wav2vec2,1.7664315000001807,0.22777969052226701,measured extraction; includes loading on first use; reused across variants
+U03,speech_and_sounds,no_vad,whisper,6.4291260999998485,0.8290298001289296,measured extraction; includes loading on first use; reused across variants

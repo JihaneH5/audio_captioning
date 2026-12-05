@@ -69,3 +69,33 @@ Read `METRICS.md` before interpreting any score. BLEU/METEOR/ROUGE-L use constru
 Human raters receive only `human_evaluation_blind.csv` and the corresponding audio. Withhold the key and model reports. Rate coverage, faithfulness and fluency independently on a predefined 1–5 scale; leave uncertain items blank and record notes. Do not fill rating fields with model outputs. A designated coordinator retains the key. No human ratings are supplied by this study.
 
 Authors: Hajar LAZIZ and Jihane HAMOUCHI. Supervisor: Prof. Mohamed Amine CHADI. Master in Artificial Intelligence, Faculty of Sciences Semlalia, Cadi Ayyad University.
+
+## Notebook and workbook export
+
+Optional notebook execution dependencies remain separate from application dependencies:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --target ablation_study/cache/analysis_deps -r ablation_study/requirements-notebook.txt
+.\.venv\Scripts\python.exe ablation_study/scripts/execute_notebook.py
+```
+
+The Excel builder uses the Codex bundled Artifact Tool. On this Windows environment, reproduce its export with:
+
+```powershell
+New-Item -ItemType Directory -Force ablation_study/cache/artifact | Out-Null
+if (-not (Test-Path ablation_study/cache/artifact/node_modules)) {
+  New-Item -ItemType Junction -Path ablation_study/cache/artifact/node_modules -Target "$env:USERPROFILE/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules" | Out-Null
+}
+Copy-Item ablation_study/scripts/export_workbook.mjs ablation_study/cache/artifact/export_workbook.mjs
+& "$env:USERPROFILE/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe" ablation_study/cache/artifact/export_workbook.mjs ablation_study/results/analysis
+```
+
+Outside Codex, CSV, LaTeX, figures and the notebook remain reproducible without Artifact Tool; open the included XLSX or import the CSV tables into Excel. Do not interpret the workbook as a live model: it is a typed snapshot of the externally calculated statistical results. Regenerate it after changing observations.
+
+After installing the documented dependencies and collecting the corpus, the full resumable sequence can also be run with one command:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ablation_study/scripts/run_all.ps1
+```
+
+This process executes local models and may take hours on CPU. Keep the computer awake. It stops on implementation/runtime errors, preserves recorded model-generation failures, and does not publish or merge automatically. Run only one inference sequence at a time. The script resumes an existing frozen study without re-tuning it.
