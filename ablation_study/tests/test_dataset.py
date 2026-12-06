@@ -38,3 +38,18 @@ def test_annotations_do_not_invent_attributes():
             assert r[k] == 'unknown'
         assert 'constructed' in r['verification_status']
         assert 'human verification' in r['verification_status']
+
+def test_fsd_development_source_exclusion():
+    import io, zipfile
+    import pytest
+    archive=ROOT/'cache/FSD50K.ground_truth.zip'
+    if not archive.exists():pytest.skip('Download source metadata with collect_dataset.py to independently repeat exclusion audit')
+    provenance=json.loads((ROOT/'dataset_provenance.json').read_text())
+    assert hashlib.sha256(archive.read_bytes()).hexdigest()==provenance['fsd_ground_truth_sha256']
+    with zipfile.ZipFile(archive) as z:
+        filename=next(n for n in z.namelist() if n.endswith('/dev.csv'))
+        excluded={r['fname'] for r in csv.DictReader(io.StringIO(z.read(filename).decode()))}
+    records=json.loads((ROOT/'manifest.json').read_text())
+    selected={c['source_recording_id'] for r in records for c in r['components'] if 'source_recording_id' in c}
+    assert selected.isdisjoint(excluded)
+    assert len(excluded)==provenance['fsd_dev_ids_excluded']

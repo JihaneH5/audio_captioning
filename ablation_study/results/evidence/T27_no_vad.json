@@ -1,0 +1,88 @@
+{
+  "audio_id": "T27",
+  "config_hash": "7a30a5c5a92e691249e9f7ecbfad79cc365da9909e8136b4c5790360647968f3",
+  "audio_sha256": "0131f9b9e38c5e2a31cd317cf0bf4c9a3ee7185c6ea510a554c3b3d670ef02d3",
+  "raw": {
+    "wavlm": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "age": {
+          "fifties": 0.006301289889961481,
+          "forties": 0.019831813871860504,
+          "sixties_plus": 0.0005259098252281547,
+          "teens": 0.04160895571112633,
+          "thirties": 0.10506831109523773,
+          "twenties": 0.8266637325286865
+        },
+        "gender": {
+          "female": 0.00760242622345686,
+          "male": 0.9923976063728333
+        }
+      },
+      {
+        "start": 5.0,
+        "end": 6.38,
+        "age": {
+          "fifties": 1.0220227522950154e-05,
+          "forties": 4.2898263927781954e-05,
+          "sixties_plus": 2.3573389285047597e-07,
+          "teens": 0.9687144756317139,
+          "thirties": 0.0006551515543833375,
+          "twenties": 0.030577128753066063
+        },
+        "gender": {
+          "female": 0.00030010894988663495,
+          "male": 0.9996999502182007
+        }
+      }
+    ],
+    "wav2vec2": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "scores": {
+          "angry": 0.04903335124254227,
+          "disgust": 0.36535656452178955,
+          "fear": 0.34858036041259766,
+          "happy": 0.011536645703017712,
+          "neutral": 0.0015380075201392174,
+          "sad": 0.22395506501197815
+        }
+      },
+      {
+        "start": 3.0,
+        "end": 6.0,
+        "scores": {
+          "angry": 0.0008088063332252204,
+          "disgust": 0.9943641424179077,
+          "fear": 0.001990082673728466,
+          "happy": 0.00019920241902582347,
+          "neutral": 3.3190335670951754e-05,
+          "sad": 0.002604545559734106
+        }
+      },
+      {
+        "start": 6.0,
+        "end": 6.38,
+        "status": "skipped",
+        "reason": "too_short"
+      }
+    ],
+    "whisper": [
+      {
+        "start": 0.0,
+        "end": 6.38,
+        "text": "Thus, it is that the honor of the three is saved to be able to treat our masters in our own."
+      }
+    ]
+  },
+  "duration_seconds": 6.38,
+  "per_model_seconds": {
+    "wavlm": 1.7891993000012008,
+    "wav2vec2": 0.9825401000016427,
+    "whisper": 5.880443200003356
+  },
+  "wall_seconds": 8.6544438000019,
+  "no_vad": true
+}

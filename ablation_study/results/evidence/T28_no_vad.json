@@ -1,0 +1,88 @@
+{
+  "audio_id": "T28",
+  "config_hash": "7a30a5c5a92e691249e9f7ecbfad79cc365da9909e8136b4c5790360647968f3",
+  "audio_sha256": "a0a59467bc74297227f62b2213825ddaacc1da3b9a7d5403e06cf81a50c78ff7",
+  "raw": {
+    "wavlm": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "age": {
+          "fifties": 0.0015620655613020062,
+          "forties": 0.021388309076428413,
+          "sixties_plus": 0.00014855232439003885,
+          "teens": 0.012885435484349728,
+          "thirties": 0.6877607107162476,
+          "twenties": 0.2762548327445984
+        },
+        "gender": {
+          "female": 0.9948351383209229,
+          "male": 0.005164883565157652
+        }
+      },
+      {
+        "start": 5.0,
+        "end": 6.2,
+        "age": {
+          "fifties": 0.00011519039253471419,
+          "forties": 5.268391396384686e-05,
+          "sixties_plus": 4.0186668570640904e-07,
+          "teens": 0.6304303407669067,
+          "thirties": 0.0008202518802136183,
+          "twenties": 0.3685811758041382
+        },
+        "gender": {
+          "female": 0.9999064207077026,
+          "male": 9.356433292850852e-05
+        }
+      }
+    ],
+    "wav2vec2": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "scores": {
+          "angry": 0.0011663231998682022,
+          "disgust": 0.1260433942079544,
+          "fear": 0.002007001545280218,
+          "happy": 0.8592112064361572,
+          "neutral": 0.007247106172144413,
+          "sad": 0.004324950277805328
+        }
+      },
+      {
+        "start": 3.0,
+        "end": 6.0,
+        "scores": {
+          "angry": 0.003148880787193775,
+          "disgust": 0.35285574197769165,
+          "fear": 0.0035525134298950434,
+          "happy": 0.5392160415649414,
+          "neutral": 0.06458357721567154,
+          "sad": 0.036643240600824356
+        }
+      },
+      {
+        "start": 6.0,
+        "end": 6.2,
+        "status": "skipped",
+        "reason": "too_short"
+      }
+    ],
+    "whisper": [
+      {
+        "start": 0.0,
+        "end": 6.2,
+        "text": "There is the slang of the affected lady as well as of the press users."
+      }
+    ]
+  },
+  "duration_seconds": 6.2,
+  "per_model_seconds": {
+    "wavlm": 1.8857156000012765,
+    "wav2vec2": 1.3626886999991257,
+    "whisper": 5.72765359999903
+  },
+  "wall_seconds": 8.977698099999543,
+  "no_vad": true
+}

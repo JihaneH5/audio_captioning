@@ -1,0 +1,94 @@
+{
+  "audio_id": "T30",
+  "config_hash": "7a30a5c5a92e691249e9f7ecbfad79cc365da9909e8136b4c5790360647968f3",
+  "audio_sha256": "f8e08086cb4ab678bb36a72ab5519b01d2b534a2aad4a75f4c5ff4b7c6a58383",
+  "raw": {
+    "wavlm": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "age": {
+          "fifties": 0.0002961476275231689,
+          "forties": 0.002376083517447114,
+          "sixties_plus": 1.48339822771959e-05,
+          "teens": 0.0027454074006527662,
+          "thirties": 0.34639543294906616,
+          "twenties": 0.6481720805168152
+        },
+        "gender": {
+          "female": 0.9997187256813049,
+          "male": 0.0002812604361679405
+        }
+      },
+      {
+        "start": 5.0,
+        "end": 7.95,
+        "age": {
+          "fifties": 0.988347589969635,
+          "forties": 0.00015351390175055712,
+          "sixties_plus": 0.0005135958199389279,
+          "teens": 0.0007567686261609197,
+          "thirties": 0.0019631122704595327,
+          "twenties": 0.008265499956905842
+        },
+        "gender": {
+          "female": 0.9999765157699585,
+          "male": 2.3522943592979573e-05
+        }
+      }
+    ],
+    "wav2vec2": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "scores": {
+          "angry": 0.040583040565252304,
+          "disgust": 0.01318011712282896,
+          "fear": 0.762083888053894,
+          "happy": 0.0754987969994545,
+          "neutral": 0.017332248389720917,
+          "sad": 0.0913219302892685
+        }
+      },
+      {
+        "start": 3.0,
+        "end": 6.0,
+        "scores": {
+          "angry": 0.058853257447481155,
+          "disgust": 0.013729504309594631,
+          "fear": 0.84714674949646,
+          "happy": 0.05013333633542061,
+          "neutral": 0.0023527913726866245,
+          "sad": 0.02778439410030842
+        }
+      },
+      {
+        "start": 6.0,
+        "end": 7.95,
+        "scores": {
+          "angry": 0.007354127708822489,
+          "disgust": 0.002031691139563918,
+          "fear": 0.9394006133079529,
+          "happy": 0.00431011151522398,
+          "neutral": 0.001365108648315072,
+          "sad": 0.04553837329149246
+        }
+      }
+    ],
+    "whisper": [
+      {
+        "start": 0.0,
+        "end": 7.95,
+        "text": "The result is a greater village of the laser and carbon-fintil, perhaps greater than a near but equally well-defined and suitable for the above ocean."
+      }
+    ]
+  },
+  "duration_seconds": 7.95,
+  "per_model_seconds": {
+    "wavlm": 1.6399450999997498,
+    "wav2vec2": 1.7822949000001245,
+    "whisper": 5.977740800000902
+  },
+  "wall_seconds": 9.401746999999887,
+  "no_vad": true
+}

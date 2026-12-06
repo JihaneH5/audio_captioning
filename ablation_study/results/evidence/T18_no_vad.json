@@ -1,0 +1,88 @@
+{
+  "audio_id": "T18",
+  "config_hash": "7a30a5c5a92e691249e9f7ecbfad79cc365da9909e8136b4c5790360647968f3",
+  "audio_sha256": "ece6891e84b43c5b8aceb11af7056e95c4a4030498683df94dd1e5d36c0623c1",
+  "raw": {
+    "wavlm": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "age": {
+          "fifties": 0.0007684258162043989,
+          "forties": 0.003997345454990864,
+          "sixties_plus": 2.376258998992853e-05,
+          "teens": 0.7901572585105896,
+          "thirties": 0.03036627173423767,
+          "twenties": 0.17468684911727905
+        },
+        "gender": {
+          "female": 0.0024632038548588753,
+          "male": 0.9975367784500122
+        }
+      },
+      {
+        "start": 5.0,
+        "end": 6.025,
+        "age": {
+          "fifties": 0.0003319154493510723,
+          "forties": 0.006593876983970404,
+          "sixties_plus": 1.4189011380949523e-05,
+          "teens": 0.016392704099416733,
+          "thirties": 0.8058565258979797,
+          "twenties": 0.170810729265213
+        },
+        "gender": {
+          "female": 0.44049331545829773,
+          "male": 0.5595066547393799
+        }
+      }
+    ],
+    "wav2vec2": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "scores": {
+          "angry": 0.1932908147573471,
+          "disgust": 0.41451671719551086,
+          "fear": 0.2806673049926758,
+          "happy": 0.0480261966586113,
+          "neutral": 0.016000593081116676,
+          "sad": 0.04749833047389984
+        }
+      },
+      {
+        "start": 3.0,
+        "end": 6.0,
+        "scores": {
+          "angry": 0.02916368655860424,
+          "disgust": 0.9695125222206116,
+          "fear": 0.0006402276339940727,
+          "happy": 0.00027785488055087626,
+          "neutral": 3.309136081952602e-05,
+          "sad": 0.0003725687274709344
+        }
+      },
+      {
+        "start": 6.0,
+        "end": 6.025,
+        "status": "skipped",
+        "reason": "too_short"
+      }
+    ],
+    "whisper": [
+      {
+        "start": 0.0,
+        "end": 6.025,
+        "text": "spoke the squire, losing all patience, and it was to you that I gave another person consolation."
+      }
+    ]
+  },
+  "duration_seconds": 6.025,
+  "per_model_seconds": {
+    "wavlm": 1.724952000000485,
+    "wav2vec2": 1.0527791999993497,
+    "whisper": 5.92397190000338
+  },
+  "wall_seconds": 8.703263600000355,
+  "no_vad": true
+}

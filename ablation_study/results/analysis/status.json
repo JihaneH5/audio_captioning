@@ -1,0 +1,14 @@
+{
+  "split": "test",
+  "expected": 300,
+  "completed": 300,
+  "missing": 0,
+  "caption_references": "constructed; human verification pending",
+  "unavailable_metrics": [
+    "verified vocal-expression/age/voice-label metrics: no verified labels",
+    "CIDEr: no suitable independent human-written caption references",
+    "human coverage/faithfulness/fluency: ratings not collected"
+  ],
+  "bootstrap_repetitions": 10000,
+  "seed": 42
+}

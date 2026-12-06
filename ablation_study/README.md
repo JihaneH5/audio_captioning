@@ -99,3 +99,5 @@ powershell -ExecutionPolicy Bypass -File ablation_study/scripts/run_all.ps1
 ```
 
 This process executes local models and may take hours on CPU. Keep the computer awake. It stops on implementation/runtime errors, preserves recorded model-generation failures, and does not publish or merge automatically. Run only one inference sequence at a time. The script resumes an existing frozen study without re-tuning it.
+
+The saved `messages` field retains the prepared retry history; after a terminal schema failure it can include an unsent final repair instruction. `raw_responses` contains only responses actually received. At most two requests are attempted. Zero acoustic timings denote skipped branches with no detected speech.

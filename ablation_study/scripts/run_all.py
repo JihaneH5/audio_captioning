@@ -15,6 +15,7 @@ def main():
     for rel,digest in json.loads((ROOT/'evaluation_protocol.json').read_text())['sha256'].items():
         assert hashlib.sha256((ROOT/rel).read_bytes()).hexdigest()==digest,'Evaluation protocol changed: '+rel
     step('-u','ablation_study/scripts/run_study.py','--split','test')
+    step('ablation_study/scripts/validate_results.py')
     step('ablation_study/scripts/analyze.py')
     step('ablation_study/scripts/report.py')
     step('ablation_study/scripts/execute_notebook.py')

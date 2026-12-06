@@ -1,0 +1,122 @@
+{
+  "audio_id": "T20",
+  "config_hash": "7a30a5c5a92e691249e9f7ecbfad79cc365da9909e8136b4c5790360647968f3",
+  "audio_sha256": "e19a03258b947ba0cd2841df073dc82de364771cd310dae099cb48523971e158",
+  "raw": {
+    "wavlm": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "age": {
+          "fifties": 0.0019221104448661208,
+          "forties": 0.28423458337783813,
+          "sixties_plus": 0.0001116041312343441,
+          "teens": 0.047228820621967316,
+          "thirties": 0.1086995005607605,
+          "twenties": 0.5578033924102783
+        },
+        "gender": {
+          "female": 0.012193138711154461,
+          "male": 0.9878068566322327
+        }
+      },
+      {
+        "start": 5.0,
+        "end": 10.0,
+        "age": {
+          "fifties": 0.001232525217346847,
+          "forties": 0.42882469296455383,
+          "sixties_plus": 2.9759841709164903e-05,
+          "teens": 0.003122426802292466,
+          "thirties": 0.12072915583848953,
+          "twenties": 0.44606152176856995
+        },
+        "gender": {
+          "female": 0.009317346848547459,
+          "male": 0.9906826019287109
+        }
+      },
+      {
+        "start": 10.0,
+        "end": 11.28,
+        "age": {
+          "fifties": 0.0025905887596309185,
+          "forties": 0.01357466634362936,
+          "sixties_plus": 0.000109443164546974,
+          "teens": 0.056637488305568695,
+          "thirties": 0.2639116942882538,
+          "twenties": 0.6631761789321899
+        },
+        "gender": {
+          "female": 0.0010230829939246178,
+          "male": 0.9989769458770752
+        }
+      }
+    ],
+    "wav2vec2": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "scores": {
+          "angry": 0.06210118904709816,
+          "disgust": 0.021798696368932724,
+          "fear": 0.03534028306603432,
+          "happy": 0.5589438080787659,
+          "neutral": 0.2803352475166321,
+          "sad": 0.04148079454898834
+        }
+      },
+      {
+        "start": 3.0,
+        "end": 6.0,
+        "scores": {
+          "angry": 0.3859710693359375,
+          "disgust": 0.04490727558732033,
+          "fear": 0.07279498130083084,
+          "happy": 0.16622783243656158,
+          "neutral": 0.2667512893676758,
+          "sad": 0.0633474811911583
+        }
+      },
+      {
+        "start": 6.0,
+        "end": 9.0,
+        "scores": {
+          "angry": 0.04856041446328163,
+          "disgust": 0.004884445574134588,
+          "fear": 0.011508223600685596,
+          "happy": 0.053104475140571594,
+          "neutral": 0.8536850214004517,
+          "sad": 0.028257379308342934
+        }
+      },
+      {
+        "start": 9.0,
+        "end": 11.28,
+        "scores": {
+          "angry": 0.0025102903600782156,
+          "disgust": 0.00043469647062011063,
+          "fear": 0.012276177294552326,
+          "happy": 0.012222317978739738,
+          "neutral": 0.948621392250061,
+          "sad": 0.023935090750455856
+        }
+      }
+    ],
+    "whisper": [
+      {
+        "start": 0.0,
+        "end": 11.28,
+        "text": "Keep silent as long as may be, and it would be wise when you do speak to break out suddenly in one of your shoutings, which will serve to remind the Indians that you are not altogether as responsible as men should be."
+      }
+    ]
+  },
+  "duration_seconds": 11.28,
+  "per_model_seconds": {
+    "wavlm": 2.5032616999997117,
+    "wav2vec2": 2.070455999997648,
+    "whisper": 6.853475200001412
+  },
+  "wall_seconds": 11.429358699999284,
+  "no_vad": true
+}
