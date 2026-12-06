@@ -298,3 +298,46 @@ def enforce_style(caption, report):
     text = re.sub(r",\s*,", ",", text)
     text = re.sub(r"^([a-z])", lambda m: m.group(1).upper(), text)
     return text
+
+
+def speaker_sentence(report,language):
+    gender=_aggregate(report["gender_estimates"],"gender_estimate")
+    age=_aggregate_age(report["age_estimates"])
+    emotion=_aggregate(report["vocal_expressions"],"vocal_expression_estimate")
+    # Skip 'uncertain' items in the deterministic template: saying 'uncertain' is more confusing than
+    # helpful in a one-line caption; the honest signal lives in evidence_digest for the LLM.
+    if gender and gender["label"] == "uncertain": gender = None
+    if age and age["label"] == "uncertain": age = None
+    if emotion and emotion["label"] == "uncertain": emotion = None
+    if not (gender or age or emotion):
+        return ""
+    fr=language=="fr"
+    parts=[]
+    if gender: parts.append(("voix classée " + {"female":"féminine","male":"masculine"}.get(gender["label"],gender["label"])) if fr
+                            else "voice classified as "+gender["label"])
+    if age: parts.append(("tranche d'âge estimée : " if fr else "estimated age group: ")+age["label"].replace("_plus"," or older").replace("_"," "))
+    if emotion: parts.append(("expression vocale probable : " if fr else "likely vocal expression: ")+emotion["label"])
+    return ("Locuteur (estimations) : " if fr else "Speaker (estimates): ")+", ".join(parts)+"."
+
+
+def factual_caption(report,language):
+    many=len(report["sound_models"])>1
+    labels=sorted({clean_sound_label(event["label"]) for row in report["sound_windows"] for event in row["events"]}-{None})
+    speech=bool(report["speech_intervals"])
+    if language=="fr":
+        parts=["De la parole est détectée." if speech else "Aucune parole n'est détectée par le VAD."]
+        parts.append(("Sons proposés par les deux modèles : " if many else "Sons proposés par le modèle : ")+", ".join(labels)+"." if labels else
+                     ("Aucun son ne dépasse simultanément les seuils des deux modèles." if many else "Aucun son ne dépasse le seuil du modèle."))
+        if speaker_sentence(report,language):
+            parts.append(speaker_sentence(report,language))
+        if report["transcription"]:
+            parts.append("Transcription : « "+report["transcription"]+" »")
+    else:
+        parts=["Speech is detected." if speech else "No speech is detected by the VAD."]
+        parts.append(("Sounds suggested by both models: " if many else "Sounds suggested by the model: ")+", ".join(labels)+"." if labels else
+                     ("No sound exceeds both models' thresholds." if many else "No sound exceeds the model's threshold."))
+        if speaker_sentence(report,language):
+            parts.append(speaker_sentence(report,language))
+        if report["transcription"]:
+            parts.append('Transcript: "'+report["transcription"]+'"')
+    return " ".join(parts)
