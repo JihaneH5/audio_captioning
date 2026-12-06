@@ -1,0 +1,15 @@
+{
+  "audio_id": "T01",
+  "category": "speech_only",
+  "audio_sha256": "dd57cce64e17e646105bce505fe2767cf890614886d229b871c72c29f5132101",
+  "state": "transcript_repair",
+  "seconds": 188.85449599999993,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "A voice classified as male, possibly in the twenties to thirties, says Jack was reduced to silence by his praises. The voice sounds uncertain, and no clear background sound is detected. Transcript: \"Jack had been standing in the far corner of the room talking to Eva. and was now reduced to silence by his praises.\"",
+  "text_context": "The speaker describes Jack's reaction to praise.",
+  "textual_tone": "unknown",
+  "semantic_context": "The speaker describes Jack's reaction to praise.",
+  "caption_raw": "A voice classified as male, possibly in the twenties to thirties, says Jack was reduced to silence by his praises. The voice sounds uncertain, and no clear background sound is detected.",
+  "generation": "generated_unverified"
+}

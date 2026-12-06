@@ -1,0 +1,15 @@
+{
+  "audio_id": "T14",
+  "category": "sounds_only",
+  "audio_sha256": "ab56256fc1b3fdc489c6b6a3ddf0e9601af5d6b845c3606d4123bf39bca80ea2",
+  "state": "fallback",
+  "seconds": 28.685162599998876,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "No speech is detected by the VAD. Sounds suggested by the model: Engine, Sawing, Tools.",
+  "text_context": "",
+  "semantic_context": "",
+  "textual_tone": "",
+  "generation": "factual_fallback",
+  "llm_state": "rejected"
+}

@@ -1,0 +1,15 @@
+{
+  "audio_id": "T17",
+  "category": "speech_and_sounds",
+  "audio_sha256": "e2908ed46f02836043ec3f656441f8d407452356a4b4c377c2c363d4d29cb15d",
+  "state": "fallback",
+  "seconds": 69.574650999999,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "Speech is detected. Sounds suggested by the model: Dog, Domestic animals and pets. Speaker (estimates): voice classified as female, estimated age group: twenties. Transcript: \"fake They excite me in some way and I can't bear them. You must excuse me.\"",
+  "text_context": "",
+  "semantic_context": "",
+  "textual_tone": "",
+  "generation": "factual_fallback",
+  "llm_state": "rejected"
+}

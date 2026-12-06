@@ -1,0 +1,15 @@
+{
+  "audio_id": "T09",
+  "category": "sounds_only",
+  "audio_sha256": "5e69727cc6b29e55b3a1d82637adc1b14fb7dbba961dfa07f570c1f6bc763457",
+  "state": "accepted",
+  "seconds": 37.45176830000128,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "No speech is detected. It seems an animal, possibly a dog, and domestic animals and pets are audible in the background.",
+  "text_context": "unknown",
+  "textual_tone": "unknown",
+  "semantic_context": "unknown",
+  "caption_raw": "No speech is detected. It seems an animal, possibly a dog, and domestic animals and pets are audible in the background.",
+  "generation": "generated_unverified"
+}

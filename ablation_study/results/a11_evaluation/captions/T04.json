@@ -1,0 +1,15 @@
+{
+  "audio_id": "T04",
+  "category": "speech_only",
+  "audio_sha256": "6274c33dc91db429bcb1bdb0380ec70d96064ec5beb754a726ef0792d873f3c1",
+  "state": "accepted",
+  "seconds": 56.02529890000005,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "A voice classified as male, possibly in the forties to fifties, says He weighed and re-waved the meter plates. and pursued every line of investigation imaginable, but all in vain. The voice likely sounds angry, and no clear background sound is detected.",
+  "text_context": "The speaker describes a failed investigation.",
+  "textual_tone": "desperate, frustrated",
+  "semantic_context": "The speaker describes a failed investigation.",
+  "caption_raw": "A voice classified as male, possibly in the forties to fifties, says He weighed and re-waved the meter plates. and pursued every line of investigation imaginable, but all in vain. The voice likely sounds angry, and no clear background sound is detected.",
+  "generation": "generated_unverified"
+}

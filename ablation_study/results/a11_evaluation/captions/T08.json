@@ -1,0 +1,15 @@
+{
+  "audio_id": "T08",
+  "category": "speech_only",
+  "audio_sha256": "e562fefb64fd1c4255419acbb7920b7924a278e42414924b33066c3f0ec62ac0",
+  "state": "transcript_repair",
+  "seconds": 57.71296860000075,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "A voice classified as male, possibly in the twenties to thirties, says the hawk is embittered and dogged in pursuit. The voice sounds angry, and no clear background sound is detected. Transcript: \"The hawk, embittered by the loss of his first quarry, had become as dogged in pursuit as a weasel, not to be shaken off or evaded or deceived.\"",
+  "text_context": "The hawk is described as embittered and dogged in pursuit.",
+  "textual_tone": "descriptive",
+  "semantic_context": "The hawk is described as embittered and dogged in pursuit.",
+  "caption_raw": "A voice classified as male, possibly in the twenties to thirties, says the hawk is embittered and dogged in pursuit. The voice sounds angry, and no clear background sound is detected.",
+  "generation": "generated_unverified"
+}

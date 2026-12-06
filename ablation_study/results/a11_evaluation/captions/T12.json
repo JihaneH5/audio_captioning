@@ -1,0 +1,15 @@
+{
+  "audio_id": "T12",
+  "category": "sounds_only",
+  "audio_sha256": "a6b2d41a9eb539646b1d8fb2874ffd7b62f538cb189891d781a3cd91cfbde207",
+  "state": "fallback",
+  "seconds": 32.11615249999886,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "No speech is detected by the VAD. Sounds suggested by the model: Clock, Mechanisms, Tick-tock.",
+  "text_context": "",
+  "semantic_context": "",
+  "textual_tone": "",
+  "generation": "factual_fallback",
+  "llm_state": "rejected"
+}

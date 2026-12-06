@@ -1,0 +1,15 @@
+{
+  "audio_id": "T29",
+  "category": "difficult_cases",
+  "audio_sha256": "d1cd79ecaf59870aab5e571df03ac8d36ce10ea44a0a2858b762d0374d7233e0",
+  "state": "accepted",
+  "seconds": 75.75040980000267,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "A voice classified as male, possibly in the twenties to forties, says 'But the affair was magnified as a crime and truth. It was a free statement, or insurrectionist.' The voice likely sounds angry, and possibly an animal, a dog, or domestic animals and pets may be audible in the background.",
+  "text_context": "The speaker discusses the magnification of an affair as a crime and truth.",
+  "textual_tone": "critical, possibly accusatory",
+  "semantic_context": "The speaker discusses the magnification of an affair as a crime and truth.",
+  "caption_raw": "A voice classified as male, possibly in the twenties to forties, says 'But the affair was magnified as a crime and truth. It was a free statement, or insurrectionist.' The voice likely sounds angry, and possibly an animal, a dog, or domestic animals and pets may be audible in the background.",
+  "generation": "generated_unverified"
+}

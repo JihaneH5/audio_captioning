@@ -1,0 +1,15 @@
+{
+  "audio_id": "T03",
+  "category": "speech_only",
+  "audio_sha256": "49586c8cca81043955a20d29ba84fb65e61b9e690c0822b46f95432284d38ebd",
+  "state": "fallback",
+  "seconds": 64.22520300000178,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "Speech is detected. Sounds suggested by the model: Engine, Motor vehicle (road), Vehicle. Speaker (estimates): voice classified as female, estimated age group: twenties to thirties. Transcript: \"I know his farm is in better order than any other within 10 miles of us. And as for the kitchen, he added smiling. I don't believe there's one in the kingdom to beat it.\"",
+  "text_context": "",
+  "semantic_context": "",
+  "textual_tone": "",
+  "generation": "factual_fallback",
+  "llm_state": "rejected"
+}

@@ -1,0 +1,15 @@
+{
+  "audio_id": "T22",
+  "category": "speech_and_sounds",
+  "audio_sha256": "f03118608329e33a5745632975d9b13b659af505bb0badf66295ce133ce81d34",
+  "state": "fallback",
+  "seconds": 56.40774080000119,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "Speech is detected. Sounds suggested by the model: Engine, Tools. Speaker (estimates): voice classified as male, estimated age group: twenties to forties, likely vocal expression: neutral. Transcript: \"Open thy heart wide. and fold with it. the wet wings of thy dove.\"",
+  "text_context": "",
+  "semantic_context": "",
+  "textual_tone": "",
+  "generation": "factual_fallback",
+  "llm_state": "rejected"
+}
