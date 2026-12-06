@@ -1,0 +1,15 @@
+{
+  "audio_id": "T20",
+  "category": "speech_and_sounds",
+  "audio_sha256": "e19a03258b947ba0cd2841df073dc82de364771cd310dae099cb48523971e158",
+  "state": "transcript_repair",
+  "seconds": 64.56075190000047,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "A voice classified as male, possibly in the twenties to thirties, says to keep silent and speak suddenly. The voice sounds neutral, and a clock and possibly mechanisms may be audible in the background. Transcript: \"Keep silent as long as may be, and it would be wise when you do speak to break out suddenly in one of your shoutings, which will serve to remind the Indians that you are not altogether as responsible as men should be.\"",
+  "text_context": "The speaker advises keeping silent and speaking suddenly.",
+  "textual_tone": "advisory, possibly sarcastic",
+  "semantic_context": "The speaker advises keeping silent and speaking suddenly.",
+  "caption_raw": "A voice classified as male, possibly in the twenties to thirties, says to keep silent and speak suddenly. The voice sounds neutral, and a clock and possibly mechanisms may be audible in the background.",
+  "generation": "generated_unverified"
+}

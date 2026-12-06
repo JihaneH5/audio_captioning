@@ -1,0 +1,15 @@
+{
+  "audio_id": "T10",
+  "category": "sounds_only",
+  "audio_sha256": "731d8ea261fa2ee61d8123276e8925fc1152cf3331dbe541973d5277c1677573",
+  "state": "accepted",
+  "seconds": 26.910104900001897,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "No speech is detected. Rain and water are likely audible in the background.",
+  "text_context": "unknown",
+  "textual_tone": "unknown",
+  "semantic_context": "unknown",
+  "caption_raw": "No speech is detected. Rain and water are likely audible in the background.",
+  "generation": "generated_unverified"
+}

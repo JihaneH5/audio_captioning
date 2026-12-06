@@ -1,0 +1,15 @@
+{
+  "audio_id": "T06",
+  "category": "speech_only",
+  "audio_sha256": "abb4ef01325edff2176a9e55f428f3cba5c9176e80b0abd514d7ea90f23b6ac9",
+  "state": "accepted",
+  "seconds": 56.655441700000665,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "A voice classified as female, possibly in the thirties to fifties, says 'Yes, and with all your fingers it took you a year to catch me. The king frowned more angrily.' The voice likely sounds angry, and no clear background sound is detected.",
+  "text_context": "The speaker boasts about evading capture.",
+  "textual_tone": "defiant",
+  "semantic_context": "The speaker boasts about evading capture.",
+  "caption_raw": "A voice classified as female, possibly in the thirties to fifties, says 'Yes, and with all your fingers it took you a year to catch me. The king frowned more angrily.' The voice likely sounds angry, and no clear background sound is detected.",
+  "generation": "generated_unverified"
+}

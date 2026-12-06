@@ -1,0 +1,13 @@
+{
+  "expected": 30,
+  "completed": 30,
+  "missing": 0,
+  "states": {
+    "transcript_repair": 6,
+    "fallback": 11,
+    "accepted": 13
+  },
+  "mean_generation_seconds": 59.44433166999988,
+  "external_included": false,
+  "interpretation": "Exploratory post-hoc comparison; lexical proxies, not semantic accuracy"
+}

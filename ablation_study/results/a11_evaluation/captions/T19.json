@@ -1,0 +1,15 @@
+{
+  "audio_id": "T19",
+  "category": "speech_and_sounds",
+  "audio_sha256": "6344bd04c14cee04ff750a836a6c2754090f56400fde09bee5f85f6546343cb8",
+  "state": "accepted",
+  "seconds": 57.562895499999286,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "A voice classified as female, possibly in the twenties to thirties, says 'At this, the bundle opens suddenly. and out popped bronzy.' The voice sounds uncertain, and no clear background sound is detected.",
+  "text_context": "The speaker describes a sudden event.",
+  "textual_tone": "neutral",
+  "semantic_context": "The speaker describes a sudden event.",
+  "caption_raw": "A voice classified as female, possibly in the twenties to thirties, says 'At this, the bundle opens suddenly. and out popped bronzy.' The voice sounds uncertain, and no clear background sound is detected.",
+  "generation": "generated_unverified"
+}

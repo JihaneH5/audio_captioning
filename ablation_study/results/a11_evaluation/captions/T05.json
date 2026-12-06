@@ -1,0 +1,15 @@
+{
+  "audio_id": "T05",
+  "category": "speech_only",
+  "audio_sha256": "e9f916ba7a352113d00dfacf63fdbea08a4bc085218713a4db7e8482c7516fb2",
+  "state": "accepted",
+  "seconds": 65.08180749999883,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "A voice classified as male, possibly in the thirties to forties, says 'Suddenly. for the purpose of restoring peace and order. Spring, accompanied by his whole court, made his appearance.' The voice may sound uncertain, and no clear background sound is detected.",
+  "text_context": "The speaker announces the arrival of Spring and his court.",
+  "textual_tone": "formal, possibly commanding",
+  "semantic_context": "The speaker announces the arrival of Spring and his court.",
+  "caption_raw": "A voice classified as male, possibly in the thirties to forties, says 'Suddenly. for the purpose of restoring peace and order. Spring, accompanied by his whole court, made his appearance.' The voice may sound uncertain, and no clear background sound is detected.",
+  "generation": "generated_unverified"
+}

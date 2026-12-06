@@ -1,0 +1,15 @@
+{
+  "audio_id": "T28",
+  "category": "difficult_cases",
+  "audio_sha256": "a0a59467bc74297227f62b2213825ddaacc1da3b9a7d5403e06cf81a50c78ff7",
+  "state": "accepted",
+  "seconds": 68.82630649999919,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "A voice classified as female, possibly in the thirties, says 'There is the slang of the affected lady as well as of the press users.' The voice may sound uncertain, and possibly a dog, animal, or domestic animals and pets may be audible in the background.",
+  "text_context": "The speaker discusses slang used by affected individuals and press users.",
+  "textual_tone": "neutral",
+  "semantic_context": "The speaker discusses slang used by affected individuals and press users.",
+  "caption_raw": "A voice classified as female, possibly in the thirties, says 'There is the slang of the affected lady as well as of the press users.' The voice may sound uncertain, and possibly a dog, animal, or domestic animals and pets may be audible in the background.",
+  "generation": "generated_unverified"
+}

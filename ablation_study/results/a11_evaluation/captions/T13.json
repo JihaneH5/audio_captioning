@@ -1,0 +1,15 @@
+{
+  "audio_id": "T13",
+  "category": "sounds_only",
+  "audio_sha256": "36e21fd21ffd51e20cbb361fc99120248eb51c7df32b58d88854317e2881774a",
+  "state": "fallback",
+  "seconds": 28.887638600001083,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "No speech is detected by the VAD. Sounds suggested by the model: Engine, Motor vehicle (road), Vehicle.",
+  "text_context": "",
+  "semantic_context": "",
+  "textual_tone": "",
+  "generation": "factual_fallback",
+  "llm_state": "rejected"
+}

@@ -1,0 +1,15 @@
+{
+  "audio_id": "T30",
+  "category": "difficult_cases",
+  "audio_sha256": "f8e08086cb4ab678bb36a72ab5519b01d2b534a2aad4a75f4c5ff4b7c6a58383",
+  "state": "fallback",
+  "seconds": 68.50930599999992,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "Speech is detected. Sounds suggested by the model: Ocean, Water. Speaker (estimates): voice classified as female, estimated age group: twenties to thirties, likely vocal expression: fear. Transcript: \"The result is a greater village of the laser and fiber inter, perhaps greater than a near but equally well-defined and suitable for the other's working.\"",
+  "text_context": "",
+  "semantic_context": "",
+  "textual_tone": "",
+  "generation": "factual_fallback",
+  "llm_state": "rejected"
+}

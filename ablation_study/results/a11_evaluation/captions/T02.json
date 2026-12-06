@@ -1,0 +1,15 @@
+{
+  "audio_id": "T02",
+  "category": "speech_only",
+  "audio_sha256": "6e44eb42609d5ae37edbb149b23ea3533f69bb85c0ff7dd8465b3639e1356601",
+  "state": "transcript_repair",
+  "seconds": 54.960113599998294,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "A voice classified as female, with an estimated age group of twenties to thirties, says they're not good enough for someone and warns against contamination. The voice sounds possibly fearful, and no clear background sound is detected. Transcript: \"I'm not good enough for you, and you must be kept from the contamination of too intimate society.\"",
+  "text_context": "The speaker expresses inadequacy and warns against social contamination.",
+  "textual_tone": "self-deprecating, critical",
+  "semantic_context": "The speaker expresses inadequacy and warns against social contamination.",
+  "caption_raw": "A voice classified as female, with an estimated age group of twenties to thirties, says they're not good enough for someone and warns against contamination. The voice sounds possibly fearful, and no clear background sound is detected.",
+  "generation": "generated_unverified"
+}

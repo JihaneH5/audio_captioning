@@ -1,0 +1,15 @@
+{
+  "audio_id": "T24",
+  "category": "speech_and_sounds",
+  "audio_sha256": "6ac4955f9cdd0c2abcbf41247f4c01d99e157299c460ef7e48b113c1058d1613",
+  "state": "accepted",
+  "seconds": 65.82045369999832,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "A voice classified as female, with an estimated age in the thirties, says 'but Plato has not the same mastery over his instrument. which he exhibits in the features or symposium.' The vocal expression is uncertain, possibly sounding fearful, possibly sounding angry, possibly sounding disgusted, and no clear background sound is detected.",
+  "text_context": "The speaker discusses Plato's skills.",
+  "textual_tone": "analytical",
+  "semantic_context": "The speaker discusses Plato's skills.",
+  "caption_raw": "A voice classified as female, with an estimated age in the thirties, says 'but Plato has not the same mastery over his instrument. which he exhibits in the features or symposium.' The vocal expression is uncertain, possibly sounding fearful, possibly sounding angry, possibly sounding disgusted, and no clear background sound is detected.",
+  "generation": "generated_unverified"
+}

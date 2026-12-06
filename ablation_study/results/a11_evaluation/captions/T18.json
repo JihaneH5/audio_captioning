@@ -1,0 +1,15 @@
+{
+  "audio_id": "T18",
+  "category": "speech_and_sounds",
+  "audio_sha256": "ece6891e84b43c5b8aceb11af7056e95c4a4030498683df94dd1e5d36c0623c1",
+  "state": "accepted",
+  "seconds": 58.3515731999978,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "A voice classified as male, possibly in the teens to twenties, says 'book the squire losing all patient. And it was to you that I gave another person consolation.' The voice sounds uncertain, and no clear background sound is detected.",
+  "text_context": "The speaker is discussing a person or situation.",
+  "textual_tone": "critical, possibly sad",
+  "semantic_context": "The speaker is discussing a person or situation.",
+  "caption_raw": "A voice classified as male, possibly in the teens to twenties, says 'book the squire losing all patient. And it was to you that I gave another person consolation.' The voice sounds uncertain, and no clear background sound is detected.",
+  "generation": "generated_unverified"
+}

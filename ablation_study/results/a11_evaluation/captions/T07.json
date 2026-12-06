@@ -1,0 +1,15 @@
+{
+  "audio_id": "T07",
+  "category": "speech_only",
+  "audio_sha256": "3986ba1135254b62cd14e2f29269408d942f09e127743209060350f90f16e088",
+  "state": "transcript_repair",
+  "seconds": 58.212790000001405,
+  "coverage_check": true,
+  "missing": [],
+  "caption": "A voice classified as female, with an estimated age group of twenties to thirties, says that only the listener could have let the young man out. The voice sounds angry, and no clear background sound is detected. Transcript: \"It will be clear to you, from what I have said, that only you could have let this young man out, since you were left in the room, and must have locked the door when you went out.\"",
+  "text_context": "The speaker accuses the listener of letting someone out.",
+  "textual_tone": "accusatory",
+  "semantic_context": "The speaker accuses the listener of letting someone out.",
+  "caption_raw": "A voice classified as female, with an estimated age group of twenties to thirties, says that only the listener could have let the young man out. The voice sounds angry, and no clear background sound is detected.",
+  "generation": "generated_unverified"
+}
