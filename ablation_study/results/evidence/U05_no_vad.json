@@ -1,0 +1,94 @@
+{
+  "audio_id": "U05",
+  "config_hash": "7a30a5c5a92e691249e9f7ecbfad79cc365da9909e8136b4c5790360647968f3",
+  "audio_sha256": "8b565f967e0a9cad1b8cdd556bc6cc1cf94194e20935f62c2a5729071a5ac7f8",
+  "raw": {
+    "wavlm": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "age": {
+          "fifties": 0.9670811295509338,
+          "forties": 0.016983382403850555,
+          "sixties_plus": 0.0012188757536932826,
+          "teens": 4.342904867371544e-05,
+          "thirties": 0.010895279236137867,
+          "twenties": 0.0037778515834361315
+        },
+        "gender": {
+          "female": 0.999710738658905,
+          "male": 0.0002892896591220051
+        }
+      },
+      {
+        "start": 5.0,
+        "end": 8.185,
+        "age": {
+          "fifties": 0.000624936306849122,
+          "forties": 0.0013335980474948883,
+          "sixties_plus": 1.3859470527677331e-05,
+          "teens": 0.008922966197133064,
+          "thirties": 0.9295147061347961,
+          "twenties": 0.05958991125226021
+        },
+        "gender": {
+          "female": 0.9989816546440125,
+          "male": 0.0010183578124269843
+        }
+      }
+    ],
+    "wav2vec2": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "scores": {
+          "angry": 0.016974003985524178,
+          "disgust": 8.136250107781962e-05,
+          "fear": 0.0038286049384623766,
+          "happy": 0.9641419053077698,
+          "neutral": 0.014703174121677876,
+          "sad": 0.000270995544269681
+        }
+      },
+      {
+        "start": 3.0,
+        "end": 6.0,
+        "scores": {
+          "angry": 0.1353546679019928,
+          "disgust": 0.0010905570816248655,
+          "fear": 0.0026296351570636034,
+          "happy": 0.8599339723587036,
+          "neutral": 0.0009000430000014603,
+          "sad": 9.098889131564647e-05
+        }
+      },
+      {
+        "start": 6.0,
+        "end": 8.185,
+        "scores": {
+          "angry": 0.048825521022081375,
+          "disgust": 0.0007595635252073407,
+          "fear": 0.0012654755264520645,
+          "happy": 0.9474233984947205,
+          "neutral": 0.001666276017203927,
+          "sad": 5.9882619098061696e-05
+        }
+      }
+    ],
+    "whisper": [
+      {
+        "start": 0.0,
+        "end": 8.185,
+        "text": "My remark pleases him, but I soon prove to him that it is not the right way to speak. However, perfects may have been the language of that ancient writer."
+      }
+    ]
+  },
+  "duration_seconds": 8.185,
+  "per_model_seconds": {
+    "wavlm": 2.0441152000021248,
+    "wav2vec2": 1.489867399999639,
+    "whisper": 6.453036599999905
+  },
+  "wall_seconds": 9.988854399998672,
+  "no_vad": true
+}

@@ -1,0 +1,94 @@
+{
+  "audio_id": "T16",
+  "config_hash": "7a30a5c5a92e691249e9f7ecbfad79cc365da9909e8136b4c5790360647968f3",
+  "audio_sha256": "e4248c39a327ef1e08c521dc7e71056a902521774576418ab54a888dc7244fcb",
+  "raw": {
+    "wavlm": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "age": {
+          "fifties": 0.0008781607029959559,
+          "forties": 0.032307691872119904,
+          "sixties_plus": 3.2555188226979226e-05,
+          "teens": 0.00012384995352476835,
+          "thirties": 0.917594850063324,
+          "twenties": 0.04906290024518967
+        },
+        "gender": {
+          "female": 0.9993409514427185,
+          "male": 0.0006589991389773786
+        }
+      },
+      {
+        "start": 5.0,
+        "end": 8.77,
+        "age": {
+          "fifties": 0.00013427372323349118,
+          "forties": 0.00944441370666027,
+          "sixties_plus": 7.281405942194397e-06,
+          "teens": 3.569127875380218e-05,
+          "thirties": 0.9814481139183044,
+          "twenties": 0.008930223062634468
+        },
+        "gender": {
+          "female": 0.9986446499824524,
+          "male": 0.001355326035991311
+        }
+      }
+    ],
+    "wav2vec2": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "scores": {
+          "angry": 0.0035692641977220774,
+          "disgust": 0.001052410458214581,
+          "fear": 0.029539989307522774,
+          "happy": 0.6967527866363525,
+          "neutral": 0.2544288635253906,
+          "sad": 0.014656663872301579
+        }
+      },
+      {
+        "start": 3.0,
+        "end": 6.0,
+        "scores": {
+          "angry": 0.005391918122768402,
+          "disgust": 0.0007007806561887264,
+          "fear": 0.002833499340340495,
+          "happy": 0.0024309398140758276,
+          "neutral": 0.9573281407356262,
+          "sad": 0.03131469711661339
+        }
+      },
+      {
+        "start": 6.0,
+        "end": 8.77,
+        "scores": {
+          "angry": 0.00020218611462041736,
+          "disgust": 7.8903220128268e-05,
+          "fear": 0.0007231020135805011,
+          "happy": 0.01349275279790163,
+          "neutral": 0.9807218313217163,
+          "sad": 0.004781206138432026
+        }
+      }
+    ],
+    "whisper": [
+      {
+        "start": 0.0,
+        "end": 8.77,
+        "text": "So for the hundredth time she was thinking today as she walked alone up the lane back of the barn and then slowly down through the bottoms."
+      }
+    ]
+  },
+  "duration_seconds": 8.77,
+  "per_model_seconds": {
+    "wavlm": 1.9658220000019355,
+    "wav2vec2": 1.5451342000014847,
+    "whisper": 5.817033700001048
+  },
+  "wall_seconds": 9.330043099998875,
+  "no_vad": true
+}

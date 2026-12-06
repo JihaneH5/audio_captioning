@@ -1,0 +1,100 @@
+{
+  "audio_id": "T08",
+  "config_hash": "7a30a5c5a92e691249e9f7ecbfad79cc365da9909e8136b4c5790360647968f3",
+  "audio_sha256": "e562fefb64fd1c4255419acbb7920b7924a278e42414924b33066c3f0ec62ac0",
+  "raw": {
+    "wavlm": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "age": {
+          "fifties": 0.00017924518033396453,
+          "forties": 0.006448154803365469,
+          "sixties_plus": 3.763004770007683e-06,
+          "teens": 0.005780997686088085,
+          "thirties": 0.5371897220611572,
+          "twenties": 0.45039811730384827
+        },
+        "gender": {
+          "female": 0.00021725360420532525,
+          "male": 0.9997827410697937
+        }
+      },
+      {
+        "start": 5.0,
+        "end": 9.485,
+        "age": {
+          "fifties": 0.0005945070297457278,
+          "forties": 0.005589186679571867,
+          "sixties_plus": 1.3116576155880466e-05,
+          "teens": 0.014626252464950085,
+          "thirties": 0.3293360769748688,
+          "twenties": 0.6498408913612366
+        },
+        "gender": {
+          "female": 0.0003012271481566131,
+          "male": 0.9996987581253052
+        }
+      }
+    ],
+    "wav2vec2": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "scores": {
+          "angry": 0.9724388122558594,
+          "disgust": 0.0012375214137136936,
+          "fear": 0.0015374679351225495,
+          "happy": 0.024364113807678223,
+          "neutral": 0.00034607414272613823,
+          "sad": 7.599760283483192e-05
+        }
+      },
+      {
+        "start": 3.0,
+        "end": 6.0,
+        "scores": {
+          "angry": 0.9696583151817322,
+          "disgust": 0.0009205416426993906,
+          "fear": 0.0023620810825377703,
+          "happy": 0.023044904693961143,
+          "neutral": 0.003723546164110303,
+          "sad": 0.0002905330038629472
+        }
+      },
+      {
+        "start": 6.0,
+        "end": 9.0,
+        "scores": {
+          "angry": 0.9241668581962585,
+          "disgust": 0.0005485885194502771,
+          "fear": 0.0014151103096082807,
+          "happy": 0.07247235625982285,
+          "neutral": 0.0013262928696349263,
+          "sad": 7.072707376210019e-05
+        }
+      },
+      {
+        "start": 9.0,
+        "end": 9.485,
+        "status": "skipped",
+        "reason": "too_short"
+      }
+    ],
+    "whisper": [
+      {
+        "start": 0.0,
+        "end": 9.485,
+        "text": "The hawk, embittered by the loss of his first quarry, had become as dogged in pursuit as a weasel, not to be shaken off or evaded or deceived."
+      }
+    ]
+  },
+  "duration_seconds": 9.485,
+  "per_model_seconds": {
+    "wavlm": 1.9966482000018004,
+    "wav2vec2": 1.6904699000006076,
+    "whisper": 6.690344000002369
+  },
+  "wall_seconds": 10.379464699999517,
+  "no_vad": true
+}

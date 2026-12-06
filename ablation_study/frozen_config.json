@@ -1,0 +1,168 @@
+{
+  "configuration": {
+    "implementation_sha256": "9cc1049417535f3a62c4f1fac4d1b5ef3730923c7c77c18c8cad6afeff97a916",
+    "schema": 1,
+    "input_language": "en",
+    "output_language": "en",
+    "sound_scope": "all",
+    "beats_threshold": 0.3,
+    "torch_threads": 4,
+    "models": {
+      "silero_vad": {
+        "factory": "src.models.silero_vad:Adapter",
+        "checkpoint": null,
+        "version": "silero-vad-6.2.0",
+        "device": "cpu",
+        "batch_size": 1,
+        "threshold": 0.5,
+        "bundled": true
+      },
+      "beats": {
+        "factory": "src.models.beats:Adapter",
+        "checkpoint": "checkpoints/beats/best.pt",
+        "version": "7ba4111280d38fa6ec98c94b32c72ef8de8a02e4",
+        "device": "cpu",
+        "batch_size": 1,
+        "threshold": 0.3,
+        "precision": "float32",
+        "thresholds": {},
+        "source_dir": "third_party/unilm/beats",
+        "source_version": "31c5b904ca1bf2afb4c234a6675c683a4e5fc7cd",
+        "thresholds_status": "original_global_0.3"
+      },
+      "wavlm": {
+        "factory": "src.models.wavlm:Adapter",
+        "checkpoint": "checkpoints/wavlm/agegender_wavlm_commonvoice_best.pt",
+        "version": "714d59592b49d11619cfa4f797f9f92dcee28e2b",
+        "device": "cpu",
+        "batch_size": 1,
+        "threshold": 0.5,
+        "backbone_config": "checkpoints/wavlm/config.json"
+      },
+      "wav2vec2": {
+        "factory": "src.models.wav2vec2:Adapter",
+        "checkpoint": "checkpoints/wav2vec2/emotion_wav2vec2_cremad_best.pth",
+        "version": "69fa306b7579e4f4e5f556de33c0ca95108da932",
+        "device": "cpu",
+        "batch_size": 1,
+        "threshold": 0.5,
+        "backbone_config": "checkpoints/wav2vec2/config.json"
+      },
+      "whisper": {
+        "factory": "src.models.whisper:Adapter",
+        "checkpoint": "checkpoints/whisper",
+        "version": "973afd24965f72e36ca33b3055d56a652f456b4d",
+        "device": "cpu",
+        "batch_size": 1,
+        "threshold": 0.5
+      }
+    },
+    "ollama_url": "http://localhost:11434",
+    "llama_model": "llama3.1:8b",
+    "qwen_model": "qwen2.5:3b",
+    "temperature": 0,
+    "num_ctx": 4096,
+    "stream": false,
+    "format": "json",
+    "timeout": 900,
+    "source_sha256": "5d45073dcb6ea767591de205bb6d8b8ad46ea6ed8361c6269e82d9f190b1622f",
+    "manifest_sha256": "d10d500616db6822f3dbe49acb29b4fcb8e7b2c9cee55535c27328a96ef7650e",
+    "variant_protocol": "v1",
+    "raw_schema": 1
+  },
+  "ollama_digests": {
+    "llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "checkpoint_hashes": {
+    "beats": "29462ade61597dadbe60a195c01d124394a60a3b7a2e9b530f789772dbeb1534",
+    "wavlm": "ccaf8c89fc3022a9b4b229238213ca0bc21303fd0e0e6c2d0e3f24e3f8428adb",
+    "wav2vec2": "45fbb781119f7578edfb80801252a26d793a0d61484be0e039efb3d0d03bfc04"
+  },
+  "artifact_hashes": {
+    "checkpoints/beats/best.pt": "29462ade61597dadbe60a195c01d124394a60a3b7a2e9b530f789772dbeb1534",
+    "third_party/unilm/beats/backbone.py": "b6f441f1ade0f8828fb57bce6f50a4de95d535740e8194b0885435d344b40e1a",
+    "third_party/unilm/beats/BEATs.py": "aac21ccc6114cec38c5095658fdea4d69525da46f91b34fb3bd7edccad70c050",
+    "third_party/unilm/beats/modules.py": "7fcf0597d280e62b8e9b3bd735e391c943e0368e9eec6a4c1a24ec1a4ea82485",
+    "third_party/unilm/beats/quantizer.py": "0e6f1d6f4595663121cdc748837ecd4c9887be57c871c79dc41df5993d7c5a4d",
+    "third_party/unilm/beats/Tokenizers.py": "a5c2097121d2863cdf111f12deef88b8b576a9d16e3119b1e914621b1d65960d",
+    "checkpoints/wavlm/agegender_wavlm_commonvoice_best.pt": "ccaf8c89fc3022a9b4b229238213ca0bc21303fd0e0e6c2d0e3f24e3f8428adb",
+    "checkpoints/wavlm/config.json": "fea6df1c2700a3954fc07e70588aecc9055eeb28db2ff57151a2db0d19180ed4",
+    "checkpoints/wav2vec2/emotion_wav2vec2_cremad_best.pth": "45fbb781119f7578edfb80801252a26d793a0d61484be0e039efb3d0d03bfc04",
+    "checkpoints/wav2vec2/config.json": "4937977e24d12d1bba70cdce8709c3c04807a8e4ae8ddac4229c48c436ae99ae",
+    "checkpoints/whisper/added_tokens.json": "9715fd2243b6f06a5858b5e32950d2853f73dd5bc201aafcf76f5082a2d8acd1",
+    "checkpoints/whisper/config.json": "e6a2b489da1b5aed65a8eb8d1e7466fa867ad5643a8bc138ba708bd56b2875c4",
+    "checkpoints/whisper/generation_config.json": "71565b8ef50d0bf7a1193ed4bbed195b94e70c18894d81bba2f1233dcec3ab53",
+    "checkpoints/whisper/model.safetensors": "1d7734884874f1a1513ed9aa760a4f8e97aaa02fd6d93a3a85d27b2ae9ca596b",
+    "checkpoints/whisper/normalizer.json": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd",
+    "checkpoints/whisper/preprocessor_config.json": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666",
+    "checkpoints/whisper/special_tokens_map.json": "e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691",
+    "checkpoints/whisper/tokenizer.json": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566",
+    "checkpoints/whisper/tokenizer_config.json": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce",
+    "checkpoints/whisper/vocab.json": "8f680bba319e01a653d2e8a5dbc17a9157179e0576e6ce74ce0c06356c6e24f9",
+    "src/models/base.py": "872d3b1b6dd8e1828b3b423892e47ebcfe651ff20f0d4c8b093d44174a9e432f",
+    "src/models/beats.py": "37f9e808cd94f737cae4cc5c89c44307c4713bed9779b50afcf52b7e11a6d6fe",
+    "src/models/beats_architecture.py": "90304a8f7c0bbcd07396b78d2c3c711049b37972816d4a83d754c8f4ce2e14da",
+    "src/models/llama.py": "cebf517fb816f6c2de67b2da36a512fddd2dd944c9097f6fa7e8fa40fb305bae",
+    "src/models/llm.py": "eb948b8e8c77ecc8b5ccce1efe09f34c631bb16387843d5a80df61ad7804db37",
+    "src/models/qwen.py": "58546b47828b9bd685591fcbbc5ada7a19575e6e7ce70059e2833f33bfc5ca1d",
+    "src/models/silero_vad.py": "b9ac6bfe0695b1e68ff100914e1f5d0ec5bfe2ae72bc5de03d3c54dfa9fc99f6",
+    "src/models/speech_preprocessing.py": "d2bfe3ffea1b41d235c5112d6b2e4711ebb0342e6ec36ebfb231b5517033041a",
+    "src/models/torch_adapter.py": "f2723abaf4bcdcb843bcfb8850422de59b1b99bb115f10232bdc80f9e2e5d8d1",
+    "src/models/wav2vec2.py": "e5e44793884682328dfbb22d4b2a5bd73571d37d4979760758facb8158ca664f",
+    "src/models/wavlm.py": "3adb5284cd60daaf6320ae595cf59886f8671e597814e3a103b08cc1ca179ade",
+    "src/models/wavlm_architecture.py": "cba9bffdc7541b1e69cee7f2fb8e045df17e57eed76b2c65a923d7da95cbca7d",
+    "src/models/whisper.py": "87747f7f891085a9b01a4f195dd07d646f295161dd114e25cb928ec4550600e4",
+    "src/models/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "ablation_study/scripts/run_study.py": "4f7b7e5a23b7e854ac29b64564de27593ac5206ac0079063566d8cdfcddc903f"
+  },
+  "hardware": {
+    "platform": "Windows-10-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_cpus": 8,
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "device": "cpu",
+    "peak_gpu_memory_bytes": null
+  },
+  "package_versions": {
+    "torch": "2.6.0",
+    "transformers": "4.49.0",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "soundfile": "0.13.1",
+    "silero-vad": "6.2.0",
+    "requests": "2.32.5"
+  },
+  "tuning_results": 50,
+  "tuning_fallbacks": 1,
+  "pilot_review": {
+    "completed": 30,
+    "checks_passed": true,
+    "review_kind": "automated engineering checks plus inspection of recorded captions; not human annotation",
+    "failures": [
+      {
+        "audio_id": "U02",
+        "variant": "B1",
+        "errors": [
+          {
+            "type": "ValueError",
+            "message": "LLM did not return the expected JSON fields."
+          },
+          {
+            "type": "ValueError",
+            "message": "LLM did not return the expected JSON fields."
+          }
+        ]
+      }
+    ],
+    "decision": "Retain original configuration. A recorded model/schema failure is an outcome, not an implementation error. No selective regeneration.",
+    "quality_limitations": [
+      "Whisper without VAD transcribed dog barks as Wop on U02",
+      "Qwen B1 U02 returned empty context twice; original parser correctly rejected it",
+      "Original age rewriter can duplicate range suffix; preserved for every condition"
+    ],
+    "human_verification": "pending"
+  },
+  "selection": "Original 0.3 threshold retained; no model-based labels or test data used for tuning",
+  "human_verification": "pending: references, audibility, and caption quality; no human ratings fabricated"
+}

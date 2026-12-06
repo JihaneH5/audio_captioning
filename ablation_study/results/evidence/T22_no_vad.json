@@ -1,0 +1,72 @@
+{
+  "audio_id": "T22",
+  "config_hash": "7a30a5c5a92e691249e9f7ecbfad79cc365da9909e8136b4c5790360647968f3",
+  "audio_sha256": "f03118608329e33a5745632975d9b13b659af505bb0badf66295ce133ce81d34",
+  "raw": {
+    "wavlm": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "age": {
+          "fifties": 0.01140542235225439,
+          "forties": 0.9178115725517273,
+          "sixties_plus": 0.0009184327209368348,
+          "teens": 0.00021532656683120877,
+          "thirties": 0.05980594828724861,
+          "twenties": 0.009843295440077782
+        },
+        "gender": {
+          "female": 0.0002960790297947824,
+          "male": 0.9997039437294006
+        }
+      },
+      {
+        "start": 5.0,
+        "end": 5.89,
+        "status": "skipped",
+        "reason": "too_short_or_silent"
+      }
+    ],
+    "wav2vec2": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "scores": {
+          "angry": 0.01286686584353447,
+          "disgust": 0.027374250814318657,
+          "fear": 0.33741673827171326,
+          "happy": 0.027206072583794594,
+          "neutral": 0.06750593334436417,
+          "sad": 0.5276301503181458
+        }
+      },
+      {
+        "start": 3.0,
+        "end": 5.89,
+        "scores": {
+          "angry": 0.18616370856761932,
+          "disgust": 0.0038451526779681444,
+          "fear": 0.07632404565811157,
+          "happy": 0.07953760027885437,
+          "neutral": 0.6280641555786133,
+          "sad": 0.026065314188599586
+        }
+      }
+    ],
+    "whisper": [
+      {
+        "start": 0.0,
+        "end": 5.89,
+        "text": "Open thy hard wire and fold within the wet wings of thy dove."
+      }
+    ]
+  },
+  "duration_seconds": 5.89,
+  "per_model_seconds": {
+    "wavlm": 0.7804348999998183,
+    "wav2vec2": 1.0877063999978418,
+    "whisper": 4.833395599998767
+  },
+  "wall_seconds": 6.703183400000853,
+  "no_vad": true
+}

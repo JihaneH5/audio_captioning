@@ -1,0 +1,28 @@
+{
+  "completed": 30,
+  "checks_passed": true,
+  "review_kind": "automated engineering checks plus inspection of recorded captions; not human annotation",
+  "failures": [
+    {
+      "audio_id": "U02",
+      "variant": "B1",
+      "errors": [
+        {
+          "type": "ValueError",
+          "message": "LLM did not return the expected JSON fields."
+        },
+        {
+          "type": "ValueError",
+          "message": "LLM did not return the expected JSON fields."
+        }
+      ]
+    }
+  ],
+  "decision": "Retain original configuration. A recorded model/schema failure is an outcome, not an implementation error. No selective regeneration.",
+  "quality_limitations": [
+    "Whisper without VAD transcribed dog barks as Wop on U02",
+    "Qwen B1 U02 returned empty context twice; original parser correctly rejected it",
+    "Original age rewriter can duplicate range suffix; preserved for every condition"
+  ],
+  "human_verification": "pending"
+}

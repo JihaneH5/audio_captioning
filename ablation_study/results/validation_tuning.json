@@ -1,0 +1,13 @@
+{
+  "split": "tuning",
+  "expected": 50,
+  "completed": 50,
+  "generation_counts": {
+    "generated_unverified": 44,
+    "deterministic_template": 5,
+    "factual_template_llm_failed": 1
+  },
+  "request_cache_hits": 30,
+  "checks_passed": true,
+  "human_quality_verified": false
+}

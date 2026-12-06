@@ -1,0 +1,72 @@
+{
+  "audio_id": "T06",
+  "config_hash": "7a30a5c5a92e691249e9f7ecbfad79cc365da9909e8136b4c5790360647968f3",
+  "audio_sha256": "abb4ef01325edff2176a9e55f428f3cba5c9176e80b0abd514d7ea90f23b6ac9",
+  "raw": {
+    "wavlm": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "age": {
+          "fifties": 0.7741490006446838,
+          "forties": 0.006413126364350319,
+          "sixties_plus": 0.19592219591140747,
+          "teens": 0.00011767719115596265,
+          "thirties": 0.02295013517141342,
+          "twenties": 0.00044783265911974013
+        },
+        "gender": {
+          "female": 0.9999055862426758,
+          "male": 9.44622588576749e-05
+        }
+      },
+      {
+        "start": 5.0,
+        "end": 5.47,
+        "status": "skipped",
+        "reason": "too_short_or_silent"
+      }
+    ],
+    "wav2vec2": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "scores": {
+          "angry": 0.9080042243003845,
+          "disgust": 0.002556560328230262,
+          "fear": 0.00037146685644984245,
+          "happy": 0.08859729766845703,
+          "neutral": 0.0004354638804215938,
+          "sad": 3.4917451557703316e-05
+        }
+      },
+      {
+        "start": 3.0,
+        "end": 5.47,
+        "scores": {
+          "angry": 0.9852710962295532,
+          "disgust": 0.000781461363658309,
+          "fear": 0.002718089148402214,
+          "happy": 0.00784249510616064,
+          "neutral": 0.00319092208519578,
+          "sad": 0.00019590454758144915
+        }
+      }
+    ],
+    "whisper": [
+      {
+        "start": 0.0,
+        "end": 5.47,
+        "text": "Yes, and with all your fingers it took you a year to catch me. The king frowned more angrily."
+      }
+    ]
+  },
+  "duration_seconds": 5.47,
+  "per_model_seconds": {
+    "wavlm": 0.7324571999997715,
+    "wav2vec2": 1.0213318999994954,
+    "whisper": 5.155895100000635
+  },
+  "wall_seconds": 6.91124089999721,
+  "no_vad": true
+}

@@ -1,0 +1,2 @@
+# Preserve exact study bytes: dataset/config/source hashes must survive checkout.
+* -text whitespace=cr-at-eol

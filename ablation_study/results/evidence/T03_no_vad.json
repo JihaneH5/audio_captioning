@@ -1,0 +1,112 @@
+{
+  "audio_id": "T03",
+  "config_hash": "7a30a5c5a92e691249e9f7ecbfad79cc365da9909e8136b4c5790360647968f3",
+  "audio_sha256": "49586c8cca81043955a20d29ba84fb65e61b9e690c0822b46f95432284d38ebd",
+  "raw": {
+    "wavlm": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "age": {
+          "fifties": 0.7961188554763794,
+          "forties": 0.014294902794063091,
+          "sixties_plus": 0.001027508289553225,
+          "teens": 0.0014063190901651978,
+          "thirties": 0.029574353247880936,
+          "twenties": 0.15757809579372406
+        },
+        "gender": {
+          "female": 0.9999639987945557,
+          "male": 3.599228148232214e-05
+        }
+      },
+      {
+        "start": 5.0,
+        "end": 10.0,
+        "age": {
+          "fifties": 0.0007148769218474627,
+          "forties": 0.003631623461842537,
+          "sixties_plus": 7.816246579750441e-06,
+          "teens": 0.00014826712140347809,
+          "thirties": 0.9101743102073669,
+          "twenties": 0.08532310277223587
+        },
+        "gender": {
+          "female": 0.9996953010559082,
+          "male": 0.0003046702186111361
+        }
+      },
+      {
+        "start": 10.0,
+        "end": 10.08,
+        "status": "skipped",
+        "reason": "too_short_or_silent"
+      }
+    ],
+    "wav2vec2": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "scores": {
+          "angry": 0.03921850398182869,
+          "disgust": 0.00029905157862231135,
+          "fear": 0.04923497885465622,
+          "happy": 0.037749189883470535,
+          "neutral": 0.85439133644104,
+          "sad": 0.01910693757236004
+        }
+      },
+      {
+        "start": 3.0,
+        "end": 6.0,
+        "scores": {
+          "angry": 0.03350214660167694,
+          "disgust": 0.002864254405722022,
+          "fear": 0.25156164169311523,
+          "happy": 0.6756592392921448,
+          "neutral": 0.009608925320208073,
+          "sad": 0.026803787797689438
+        }
+      },
+      {
+        "start": 6.0,
+        "end": 9.0,
+        "scores": {
+          "angry": 0.008955621160566807,
+          "disgust": 0.00018808602180797607,
+          "fear": 0.03847361356019974,
+          "happy": 0.8009063005447388,
+          "neutral": 0.1457444280385971,
+          "sad": 0.005731911864131689
+        }
+      },
+      {
+        "start": 9.0,
+        "end": 10.08,
+        "scores": {
+          "angry": 0.0009393436484970152,
+          "disgust": 0.00011137872206745669,
+          "fear": 0.8060377240180969,
+          "happy": 0.17522388696670532,
+          "neutral": 0.00958968698978424,
+          "sad": 0.00809796154499054
+        }
+      }
+    ],
+    "whisper": [
+      {
+        "start": 0.0,
+        "end": 10.08,
+        "text": "I know his farm is in better order than any other within ten miles of us. And as for the kitchen, he added, smiling, I don't believe there's one in the kingdom to beat it."
+      }
+    ]
+  },
+  "duration_seconds": 10.08,
+  "per_model_seconds": {
+    "wavlm": 1.8658421999971324,
+    "wav2vec2": 2.3229424999990442,
+    "whisper": 7.524951899998996
+  },
+  "wall_seconds": 11.715989399999671,
+  "no_vad": true
+}
